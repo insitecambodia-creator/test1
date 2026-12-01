@@ -58,9 +58,104 @@
     if (e.key === 'Escape') closeDropdowns();
   });
 
-  // Quote form tabs (visual only)
+  var isFr = (document.documentElement.lang || 'en').toLowerCase().indexOf('fr') === 0;
+
+  // Vehicle-specific quote fields. Injected here (rather than hand-added to
+  // every page's form markup) and shown only while the Vehicle tab is active.
+  // Vehicle is always the second tab, in both EN and FR. Option values are
+  // English so submissions read the same whatever the page language.
+  var VEHICLE_TAB_INDEX = 1;
+  var vehicleBrands = ['Toyota', 'Lexus', 'Ford', 'Hyundai', 'Kia', 'Honda', 'Mazda', 'Mitsubishi',
+    'Nissan', 'Isuzu', 'Suzuki', 'Mercedes-Benz', 'BMW', 'Audi', 'Volkswagen', 'Land Rover',
+    'Porsche', 'Volvo', 'Chevrolet', 'BYD', 'Tesla'];
+  var vehicleLocations = [
+    ['Phnom Penh', 'Phnom Penh'],
+    ['Siem Reap', 'Siem Reap'],
+    ['Sihanoukville', 'Sihanoukville'],
+    ['Battambang', 'Battambang'],
+    ['Kampot / Kep', 'Kampot / Kep'],
+    ['Other province', isFr ? 'Autre province' : 'Other province']
+  ];
+  var coverageTypes = [
+    ['All risks', isFr ? 'Tous risques' : 'All risks'],
+    ['Third Party', isFr ? 'Responsabilité civile (tiers)' : 'Third Party'],
+    ['Premium Third Party', isFr ? 'Tiers étendu (premium)' : 'Premium Third Party']
+  ];
+  var vt = isFr ? {
+    value: 'Valeur du véhicule (USD) *',
+    location: 'Localisation du véhicule *',
+    choose: 'Choisir…',
+    coverage: 'Type de couverture *',
+    brand: 'Marque *',
+    otherBrand: 'Autre marque',
+    model: 'Modèle *',
+    year: 'Année *'
+  } : {
+    value: 'Vehicle value (USD) *',
+    location: 'Vehicle location *',
+    choose: 'Select…',
+    coverage: 'Coverage type *',
+    brand: 'Brand *',
+    otherBrand: 'Other brand',
+    model: 'Model *',
+    year: 'Year model *'
+  };
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function optionsHtml(pairs) {
+    return '<option value="">' + vt.choose + '</option>' + pairs.map(function (p) {
+      return '<option value="' + escapeHtml(p[0]) + '">' + escapeHtml(p[1]) + '</option>';
+    }).join('');
+  }
+
+  var vehicleFields = null;
+  var quoteFormEl = document.getElementById('quote-form');
+  var quoteMessage = quoteFormEl ? quoteFormEl.querySelector('#message') : null;
+  if (quoteFormEl && quoteMessage) {
+    var thisYear = new Date().getFullYear();
+    vehicleFields = document.createElement('div');
+    vehicleFields.className = 'vehicle-fields';
+    vehicleFields.hidden = true;
+    vehicleFields.innerHTML =
+      '<div class="form-row">' +
+        '<div class="form-field"><label for="vehicleValue">' + vt.value + '</label>' +
+          '<input id="vehicleValue" name="vehicleValue" type="number" inputmode="numeric" min="0" step="100" placeholder="25000" required /></div>' +
+        '<div class="form-field"><label for="vehicleLocation">' + vt.location + '</label>' +
+          '<select id="vehicleLocation" name="vehicleLocation" required>' + optionsHtml(vehicleLocations) + '</select></div>' +
+      '</div>' +
+      '<fieldset class="form-field form-choice">' +
+        '<legend>' + vt.coverage + '</legend>' +
+        '<div class="choice-row">' + coverageTypes.map(function (c, i) {
+          return '<label class="choice"><input type="radio" name="coverageType" value="' + escapeHtml(c[0]) + '"' +
+            (i === 0 ? ' required' : '') + ' /><span>' + escapeHtml(c[1]) + '</span></label>';
+        }).join('') + '</div>' +
+      '</fieldset>' +
+      '<div class="form-row form-row-3">' +
+        '<div class="form-field"><label for="vehicleBrand">' + vt.brand + '</label>' +
+          '<select id="vehicleBrand" name="vehicleBrand" required>' +
+            optionsHtml(vehicleBrands.map(function (b) { return [b, b]; }).concat([['Other', vt.otherBrand]])) +
+          '</select></div>' +
+        '<div class="form-field"><label for="vehicleModel">' + vt.model + '</label>' +
+          '<input id="vehicleModel" name="vehicleModel" type="text" placeholder="' + (isFr ? 'ex. Land Cruiser' : 'e.g. Land Cruiser') + '" required /></div>' +
+        '<div class="form-field"><label for="vehicleYear">' + vt.year + '</label>' +
+          '<input id="vehicleYear" name="vehicleYear" type="number" inputmode="numeric" min="1980" max="' + (thisYear + 1) + '" placeholder="' + (thisYear - 3) + '" required /></div>' +
+      '</div>';
+    quoteMessage.closest('.form-field').before(vehicleFields);
+  }
+
+  // Hidden fields are disabled too, so the browser skips them when
+  // validating a Health/Property/Other request.
+  function setVehicleFieldsVisible(show) {
+    if (!vehicleFields) return;
+    vehicleFields.hidden = !show;
+    vehicleFields.querySelectorAll('input, select').forEach(function (el) { el.disabled = !show; });
+  }
+
+  // Quote form tabs
   var tabs = document.querySelectorAll('.quote-tab');
-  tabs.forEach(function (tab) {
+  tabs.forEach(function (tab, i) {
     tab.addEventListener('click', function () {
       tabs.forEach(function (t) {
         t.classList.remove('is-active');
@@ -68,8 +163,10 @@
       });
       tab.classList.add('is-active');
       tab.setAttribute('aria-selected', 'true');
+      setVehicleFieldsVisible(i === VEHICLE_TAB_INDEX);
     });
   });
+  setVehicleFieldsVisible(tabs[VEHICLE_TAB_INDEX] && tabs[VEHICLE_TAB_INDEX].classList.contains('is-active'));
 
   // Live phone formatting: strips anything but digits and a leading "+",
   // then groups digits with spaces as the person types (e.g. +855 12 345 678).
@@ -151,6 +248,16 @@
         language: document.documentElement.lang || 'en',
         submittedAt: new Date().toISOString()
       };
+
+      if (vehicleFields && !vehicleFields.hidden) {
+        var coverage = form.querySelector('input[name="coverageType"]:checked');
+        payload.vehicleValueUsd = form.vehicleValue.value;
+        payload.vehicleLocation = form.vehicleLocation.value;
+        payload.coverageType = coverage ? coverage.value : '';
+        payload.vehicleBrand = form.vehicleBrand.value;
+        payload.vehicleModel = form.vehicleModel.value.trim();
+        payload.vehicleYear = form.vehicleYear.value;
+      }
 
       if (submitBtn) {
         submitBtn.disabled = true;
