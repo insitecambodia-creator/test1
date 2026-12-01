@@ -1,6 +1,10 @@
 (function () {
   // n8n Webhook URL for the quote form.
   var QUOTE_FORM_WEBHOOK_URL = 'https://n8n.srv873866.hstgr.cloud/webhook/quote-request';
+  // Vehicle-tab requests go to their own workflow, which adds a row to the
+  // "Auto insurance" tab of the "Health Insurance Web Requests" sheet. The
+  // existing "AGC Vehicle Insurance" workflow picks the row up from there.
+  var VEHICLE_QUOTE_WEBHOOK_URL = 'https://n8n.srv873866.hstgr.cloud/webhook/agc-vehicle-quote';
 
   // Footer year
   var yearEl = document.getElementById('year');
@@ -285,7 +289,8 @@
       status.textContent = '';
       status.className = 'form-status';
 
-      fetch(QUOTE_FORM_WEBHOOK_URL, {
+      var isVehicleRequest = !!(vehicleFields && !vehicleFields.hidden);
+      fetch(isVehicleRequest ? VEHICLE_QUOTE_WEBHOOK_URL : QUOTE_FORM_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
