@@ -771,6 +771,27 @@ h2 + h3 { margin-top: 18px; }
   outline-offset: 1px;
   border-color: var(--blue-500);
 }
+.form-row-3 { grid-template-columns: 1fr 1fr 1fr; }
+.vehicle-fields[hidden] { display: none; }
+.form-choice { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
+.form-choice legend { padding: 0; margin-bottom: 8px; font-size: 0.8rem; font-weight: 600; color: var(--ink-700); }
+.choice-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice { position: relative; cursor: pointer; }
+.choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.choice span {
+  display: inline-block;
+  padding: 9px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-700);
+  background: var(--white);
+  transition: background .15s, color .15s, border-color .15s;
+}
+.choice:hover span { border-color: var(--navy-800); }
+.choice input:checked + span { background: var(--navy-800); border-color: var(--navy-800); color: var(--white); }
+.choice input:focus-visible + span { outline: 2px solid var(--blue-500); outline-offset: 2px; }
 .quote-form-card .btn-block { margin-top: 6px; }
 .form-note {
   display: flex;
