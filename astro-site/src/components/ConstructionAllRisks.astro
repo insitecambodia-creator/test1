@@ -51,13 +51,13 @@ const en = {
   call: 'Call us',
   covEyebrow: 'Construction All Risks',
   covH2: 'What does Construction All Risks insurance cover?',
-  covLead: 'CAR insurance is designed to protect construction projects against sudden and unforeseen physical loss or damage, subject to the terms, conditions and exclusions of the policy. It may also include third-party liability arising from construction activities, depending on the cover arranged. Some policies are sold as builder\'s risk insurance, which can have a narrower scope, so it is worth comparing wordings.',
+  covLead: 'CAR insurance is designed to protect construction projects against sudden and unforeseen physical loss or damage, subject to the terms, conditions and exclusions of the policy. It may also include third-party liability arising from construction activities, depending on the cover arranged. In Cambodia, third-party liability cover is compulsory for construction projects. Some policies are sold as builder\'s risk insurance, which can have a narrower scope, so it is worth comparing wordings.',
   covNote: 'The items below show what a CAR policy can include. They are not automatically included in every policy: the scope depends on the insurer, the project and the cover you arrange.',
   cov: [
     { icon: 'structure', tag: 'Material damage', h: 'Material damage', t: 'Insured physical damage to contract works, including structures under construction and materials intended for incorporation into the works.' },
     { icon: 'flame', tag: 'Insured events', h: 'Fire, theft and accidental damage', t: 'Protection against insured events such as fire, explosion, theft and accidental damage during construction, subject to applicable conditions.' },
     { icon: 'wave', tag: 'Natural hazards', h: 'Natural hazards', t: 'Flood, storm and earthquake risks may be covered, restricted or excluded depending on the project, insurer and policy wording.' },
-    { icon: 'people', tag: 'Liability', h: 'Third-party liability', t: 'Where included, cover for legal liability arising from accidental bodily injury to third parties or damage to their property in connection with insured construction activities.', link: { href: `${p}/public-liability-in-cambodia/`, label: 'About public liability insurance' } },
+    { icon: 'people', tag: 'Liability', h: 'Third-party liability', t: 'Where included, cover for legal liability arising from accidental bodily injury to third parties or damage to their property in connection with insured construction activities. Cambodian law makes this cover compulsory for construction projects.', link: { href: `${p}/public-liability-in-cambodia/`, label: 'About public liability insurance' } },
     { icon: 'crane', tag: 'Plant & equipment', h: 'Construction plant and equipment', t: 'Contractors\' machinery, tools and equipment may require separately specified cover or a separate policy.' },
     { icon: 'gauge', tag: 'Extensions', h: 'Testing and maintenance', t: 'Depending on the project and policy, extensions may be available for testing, commissioning and maintenance periods.' },
   ],
@@ -87,7 +87,7 @@ const en = {
   faqH2: 'Construction All Risks insurance: common questions',
   faq: [
     ['Who should take out Construction All Risks insurance?', 'Developers, project owners and contractors may arrange CAR insurance depending on their contractual responsibilities and the nature of the project. The insured parties should be clearly identified in the policy.'],
-    ['Is third-party liability included in CAR insurance?', 'It may be included as a separate section or arranged separately. Check the insured activities, liability limits, exclusions and deductibles.'],
+    ['Is third-party liability included in CAR insurance?', 'Third-party liability cover is compulsory for construction projects in Cambodia. It may be included as a separate section of the CAR policy or arranged separately. Check the insured activities, liability limits, exclusions and deductibles.'],
     ['Does CAR insurance cover flood and earthquake damage?', 'These risks may be covered, restricted or excluded depending on the policy and project location. AG Cambodia can help review the available options.'],
     ['Can renovation and extension projects be insured?', 'Yes, suitable cover may be available. Existing structures and surrounding property may require separate or specifically agreed protection.'],
     ['How much does Construction All Risks insurance cost?', 'Premiums depend on factors such as contract value, project duration, construction methods, location, risk exposures, requested coverage and deductibles. A project-specific quotation is required.'],
@@ -96,9 +96,9 @@ const en = {
   fEyebrow: 'Get a quote',
   fH2: 'Request a Construction All Risks insurance quote',
   fLead: 'Tell us about your project and our team will help you identify suitable insurance options.',
-  checks: ['We compare offers from local and international insurers', 'Available in French and English', 'Officially licensed and registered in Cambodia', 'Fully confidential: your request is never spammed'],
+  checks: ['We compare 15+ insurers to get you the best rate', 'Available in French and English', 'Officially licensed and registered in Cambodia', 'Fully confidential: your request is never spammed'],
   cardTitle: 'Your project details',
-  cardSub: 'Fields marked * are required.',
+  cardSub: 'Tell us about your project and a broker will call you back within 24 hours. Fields marked * are required.',
   firstName: 'First name *', lastName: 'Last name *', email: 'Email *', phone: 'Phone / WhatsApp *',
   company: 'Company / organisation',
   projectType: 'Project type *', choose: 'Select…',
@@ -109,7 +109,7 @@ const en = {
   message: 'Additional information',
   submit: 'Request my quote',
   confidential: 'Your information is 100% confidential',
-  success: 'Thank you. Our team will contact you about your project.',
+  success: 'Thank you. A broker will contact you within 24 hours.',
 };
 
 const fr: typeof en = {
@@ -125,13 +125,13 @@ const fr: typeof en = {
   call: 'Appelez-nous',
   covEyebrow: 'Tous Risques Chantier',
   covH2: 'Que couvre l\'assurance Tous Risques Chantier ?',
-  covLead: 'L\'assurance TRC protège les projets de construction contre les pertes ou dommages matériels soudains et imprévus, selon les conditions, garanties et exclusions de la police. Elle peut aussi inclure la responsabilité civile liée aux travaux, selon la couverture souscrite. Certaines polices sont vendues comme assurance « builder\'s risk », dont l\'étendue peut être plus restreinte : il est utile de comparer les conditions.',
+  covLead: 'L\'assurance TRC protège les projets de construction contre les pertes ou dommages matériels soudains et imprévus, selon les conditions, garanties et exclusions de la police. Elle peut aussi inclure la responsabilité civile liée aux travaux, selon la couverture souscrite. Au Cambodge, la responsabilité civile est obligatoire pour les projets de construction. Certaines polices sont vendues comme assurance « builder\'s risk », dont l\'étendue peut être plus restreinte : il est utile de comparer les conditions.',
   covNote: 'Les éléments ci-dessous montrent ce qu\'une police TRC peut inclure. Ils ne sont pas automatiquement inclus dans chaque police : l\'étendue dépend de l\'assureur, du projet et de la couverture choisie.',
   cov: [
     { icon: 'structure', tag: 'Dommages matériels', h: 'Dommages matériels', t: 'Dommages matériels assurés aux ouvrages, y compris les structures en cours de construction et les matériaux destinés à être incorporés aux travaux.' },
     { icon: 'flame', tag: 'Événements assurés', h: 'Incendie, vol et dommages accidentels', t: 'Protection contre des événements assurés tels que l\'incendie, l\'explosion, le vol et les dommages accidentels pendant les travaux, selon les conditions applicables.' },
     { icon: 'wave', tag: 'Risques naturels', h: 'Risques naturels', t: 'Les risques d\'inondation, de tempête et de tremblement de terre peuvent être couverts, limités ou exclus selon le projet, l\'assureur et les conditions de la police.' },
-    { icon: 'people', tag: 'Responsabilité', h: 'Responsabilité civile', t: 'Lorsqu\'elle est incluse, couverture de la responsabilité légale pour les blessures accidentelles causées à des tiers ou les dommages à leurs biens, en lien avec les travaux assurés.', link: { href: `${p}/public-liability-in-cambodia/`, label: 'En savoir plus sur la responsabilité civile' } },
+    { icon: 'people', tag: 'Responsabilité', h: 'Responsabilité civile', t: 'Lorsqu\'elle est incluse, couverture de la responsabilité légale pour les blessures accidentelles causées à des tiers ou les dommages à leurs biens, en lien avec les travaux assurés. La loi cambodgienne rend cette garantie obligatoire pour les projets de construction.', link: { href: `${p}/public-liability-in-cambodia/`, label: 'En savoir plus sur la responsabilité civile' } },
     { icon: 'crane', tag: 'Engins et matériel', h: 'Engins et matériel de chantier', t: 'Les engins, outils et équipements des entrepreneurs peuvent nécessiter une garantie spécifique ou une police séparée.' },
     { icon: 'gauge', tag: 'Extensions', h: 'Essais et maintenance', t: 'Selon le projet et la police, des extensions peuvent être proposées pour les périodes d\'essais, de mise en service et de maintenance.' },
   ],
@@ -161,7 +161,7 @@ const fr: typeof en = {
   faqH2: 'Assurance Tous Risques Chantier : questions fréquentes',
   faq: [
     ['Qui doit souscrire une assurance Tous Risques Chantier ?', 'Les promoteurs, maîtres d\'ouvrage et entrepreneurs peuvent souscrire une assurance TRC selon leurs responsabilités contractuelles et la nature du projet. Les parties assurées doivent être clairement identifiées dans la police.'],
-    ['La responsabilité civile est-elle incluse dans l\'assurance TRC ?', 'Elle peut être incluse dans une section distincte ou souscrite séparément. Vérifiez les activités assurées, les plafonds de garantie, les exclusions et les franchises.'],
+    ['La responsabilité civile est-elle incluse dans l\'assurance TRC ?', 'La responsabilité civile est obligatoire pour les projets de construction au Cambodge. Elle peut être incluse dans une section distincte de la police TRC ou souscrite séparément. Vérifiez les activités assurées, les plafonds de garantie, les exclusions et les franchises.'],
     ['L\'assurance TRC couvre-t-elle les inondations et les tremblements de terre ?', 'Ces risques peuvent être couverts, limités ou exclus selon la police et la localisation du projet. AG Cambodia peut vous aider à étudier les options disponibles.'],
     ['Les projets de rénovation et d\'extension peuvent-ils être assurés ?', 'Oui, une couverture adaptée peut être proposée. Les structures existantes et les biens environnants peuvent nécessiter une protection séparée ou expressément convenue.'],
     ['Combien coûte une assurance Tous Risques Chantier ?', 'La prime dépend notamment de la valeur du contrat, de la durée du projet, des méthodes de construction, de la localisation, des expositions au risque, des garanties demandées et des franchises. Un devis spécifique au projet est nécessaire.'],
@@ -170,9 +170,9 @@ const fr: typeof en = {
   fEyebrow: 'Obtenir un devis',
   fH2: 'Demander un devis d\'assurance Tous Risques Chantier',
   fLead: 'Parlez-nous de votre projet et notre équipe vous aidera à identifier les solutions d\'assurance adaptées.',
-  checks: ['Nous comparons les offres d\'assureurs locaux et internationaux', 'Disponible en français et en anglais', 'Officiellement agréé et enregistré au Cambodge', 'Entièrement confidentiel : votre demande n\'est jamais transmise à des tiers'],
+  checks: ['Nous comparons plus de 15 assureurs pour vous obtenir le meilleur tarif', 'Disponible en français et en anglais', 'Officiellement agréé et enregistré au Cambodge', 'Entièrement confidentiel : votre demande n\'est jamais transmise à des tiers'],
   cardTitle: 'Votre projet',
-  cardSub: 'Les champs marqués * sont obligatoires.',
+  cardSub: 'Parlez-nous de votre projet, un courtier vous rappellera sous 24 heures. Les champs marqués * sont obligatoires.',
   firstName: 'Prénom *', lastName: 'Nom *', email: 'Email *', phone: 'Téléphone / WhatsApp *',
   company: 'Société / organisation',
   projectType: 'Type de projet *', choose: 'Choisir…',
@@ -183,7 +183,7 @@ const fr: typeof en = {
   message: 'Informations complémentaires',
   submit: 'Demander mon devis',
   confidential: 'Vos informations sont 100 % confidentielles',
-  success: 'Merci. Notre équipe vous contactera au sujet de votre projet.',
+  success: 'Merci. Un courtier vous contactera sous 24 heures.',
 };
 
 const c = isFr ? fr : en;
