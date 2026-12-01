@@ -68,14 +68,33 @@
   var vehicleBrands = ['Toyota', 'Lexus', 'Ford', 'Hyundai', 'Kia', 'Honda', 'Mazda', 'Mitsubishi',
     'Nissan', 'Isuzu', 'Suzuki', 'Mercedes-Benz', 'BMW', 'Audi', 'Volkswagen', 'Land Rover',
     'Porsche', 'Volvo', 'Chevrolet', 'BYD', 'Tesla'];
+  // Same list and order as the live site's vehicle form.
   var vehicleLocations = [
-    ['Phnom Penh', 'Phnom Penh'],
-    ['Siem Reap', 'Siem Reap'],
-    ['Sihanoukville', 'Sihanoukville'],
-    ['Battambang', 'Battambang'],
-    ['Kampot / Kep', 'Kampot / Kep'],
-    ['Other province', isFr ? 'Autre province' : 'Other province']
-  ];
+    'Banteay Meanchey',
+    'Battambang',
+    'Kampong Cham',
+    'Kampong Chhnang',
+    'Kampong Speu',
+    'Kampong Thom',
+    'Kampot',
+    'Kandal',
+    'Kep',
+    'Koh Kong',
+    'Kratie',
+    'Mondul Kiri',
+    'Otdar Meanchey',
+    'Pailin',
+    'Phnom Penh',
+    'Preah Sihanouk',
+    'Preah Vihear',
+    'Prey Veng',
+    'Pursat',
+    'Ratanak Kiri',
+    'Siem Reap',
+    'Stung Treng',
+    'Svay Rieng',
+    'Takeo'
+  ].map(function (p) { return [p, p]; });
   var coverageTypes = [
     ['All risks', isFr ? 'Tous risques' : 'All risks'],
     ['Third Party', isFr ? 'Responsabilité civile (tiers)' : 'Third Party'],
