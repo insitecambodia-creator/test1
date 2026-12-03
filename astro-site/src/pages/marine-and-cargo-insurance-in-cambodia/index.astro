@@ -1,13 +1,133 @@
 ---
+/**
+ * Marine Cargo Insurance (EN). Copy follows the Dec 2026 brief and still
+ * needs management sign-off before launch (clause options, claims support
+ * scope, service commitments). The FR route keeps its previous copy until a
+ * reviewed French translation exists.
+ */
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const siteRoot = new URL('/', Astro.site).toString();
+const ogImage = new URL('/assets/og/marine-cargo-insurance.jpg', Astro.site).toString();
+
+const title = 'Marine Cargo Insurance in Cambodia | AG Cambodia';
+const description = 'Protect goods shipped to, from and within Cambodia by sea, air or road. Compare marine cargo insurance for single shipments and regular imports or exports.';
+
+const icons = {
+  ship: '<path d="M3 17c2 1.4 4.2 1.4 6 0 1.8 1.4 4.2 1.4 6 0 1.8 1.4 4.2 1.4 6 0M5 17V9l4-3h4l4 3v2M9 6v3M15 6v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>',
+  factory: '<path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17H3ZM7 17h2M11 17h2M15 17h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>',
+  truck: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>',
+  route: '<path d="M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM8 17h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>',
+  box: '<path d="M21 8 12 3 3 8v8l9 5 9-5V8ZM3 8l9 5 9-5M12 13v8" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>',
+  calendar: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>',
+  search: '<path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>',
+  compare: '<path d="M7 4v16M17 4v16M4 8h6M14 16h6M4 8l3-4 3 4M14 16l3 4 3-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>',
+  doc: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>',
+  support: '<path d="M4 13a8 8 0 0 1 16 0M4 13v4h3v-5H4M20 13v4h-3v-5h3M17 17c0 2-2 3-5 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>',
+};
+
+const covered = [
+  'Accidental physical loss or damage during transit',
+  'Theft or non-delivery, where insured by the applicable wording',
+  'Fire, explosion and transport accidents, including collision or overturning',
+  'Breakage, impact and handling damage, depending on the coverage selected',
+  'Water ingress and damage caused by certain insured weather or marine events',
+];
+
+const audiences = [
+  { icon: 'ship', tag: 'Imports', h: 'Importers and distributors', t: 'Protect the value of goods purchased overseas, including machinery, electronics, raw materials and stock intended for resale, subject to the insurer\'s acceptance.' },
+  { icon: 'factory', tag: 'Exports', h: 'Exporters and manufacturers', t: 'Protect finished products and other eligible goods being transported to overseas customers. Review insurance responsibilities under your sales contracts and shipping terms before dispatch.' },
+  { icon: 'truck', tag: 'Logistics', h: 'Freight forwarders and logistics companies', t: 'Review cargo insurance arrangements for customers\' goods and your own contractual responsibilities. Cargo insurance and freight forwarders\' liability insurance are different types of protection.' },
+  { icon: 'route', tag: 'Inland & cross-border', h: 'Businesses moving goods within Cambodia or across borders', t: 'Consider inland transit coverage for stock movements between warehouses, distribution centres, retail outlets or neighbouring countries, where the route is accepted by the insurer.' },
+];
+
+const clauses = [
+  ['Institute Cargo Clauses (A)', 'Broad physical loss or damage protection, subject to exclusions, limitations and conditions. Often called all-risks cover.'],
+  ['Institute Cargo Clauses (B)', 'Specified risks, generally broader than Clause C, including certain additional natural events and water-entry risks.'],
+  ['Institute Cargo Clauses (C)', 'More limited specified risks, mainly major transit accidents such as fire, collision, grounding or overturning.'],
+];
+
+const exclusions = [
+  'Ordinary wear, leakage or normal loss in weight or volume.',
+  'Loss caused by the inherent nature of the goods, such as certain forms of natural deterioration.',
+  'Inadequate packing or preparation in circumstances specified by the policy.',
+  'Loss caused by delay, even when the delay follows an insured event, subject to the wording.',
+  'Deliberate misconduct by the insured.',
+  'War and strikes-related risks under standard cargo clauses, unless separately insured where available.',
+];
+
+const why = [
+  { icon: 'search', tag: 'Assess', h: 'Understand your shipment', t: 'We review the goods, packaging, routes, transport modes, frequency and commercial responsibilities.' },
+  { icon: 'compare', tag: 'Compare', h: 'Compare insurance options', t: 'We help you compare available coverage, exclusions, deductibles, insured limits and premiums from suitable insurers.' },
+  { icon: 'doc', tag: 'Review', h: 'Review the insurance documentation', t: 'We help you understand the proposed policy terms and discuss any contractual insurance documentation requirements before shipment.' },
+  { icon: 'support', tag: 'Claims', h: 'Support when a claim arises', t: 'Contact us promptly if your insured goods are lost or damaged. We can help you understand the insurer\'s claims requirements and coordinate the submission of supporting documents.', link: { href: '/how-to-fill-an-insurance-claim-in-cambodia/', label: 'How to make an insurance claim' } },
+];
+
+const damageSteps = [
+  'Where safe and practical, inspect the goods and record visible damage on the delivery documents.',
+  'Take photographs and notify the insurer or your broker promptly.',
+  'Preserve the packaging and damaged goods where possible, and take reasonable steps to prevent further loss.',
+  'Keep the commercial invoice, packing list, transport documents and correspondence with the carrier.',
+  'Follow the insurer\'s instructions. Do not waive rights against the carrier or dispose of damaged goods without appropriate guidance.',
+];
+
+const faq = [
+  ['Is marine cargo insurance only for goods transported by sea?', 'No. Depending on the policy, cargo insurance can cover air, road and multimodal transport as well as sea freight. For purely domestic movements, inland transit cover may be appropriate.'],
+  ['Does my supplier\'s insurance already cover my shipment?', 'Possibly. Review your Incoterm, insurance certificate, insured value, journey and coverage wording. Supplier-arranged cover may not address every risk or contractual requirement relevant to your business.'],
+  ['Does my freight forwarder\'s liability insurance protect the full value of my goods?', 'Not necessarily. Carrier or forwarder liability depends on the relevant contract, law and circumstances and may be limited. Cargo insurance protects the insured interest in the goods under its own terms.'],
+  ['How much does marine cargo insurance cost in Cambodia?', 'Premiums depend on the cargo, insured value, route, transport mode, packaging, coverage level, deductible and shipping frequency. Provide your shipment details so an appropriate quotation can be obtained.'],
+  ['Can I insure just one shipment?', 'Yes, single-shipment policies are a common option. Regular shippers may consider an annual or open-cover arrangement, subject to insurer acceptance and agreed declarations.'],
+  ['Does all-risks insurance cover delays or poor packing?', 'Not automatically. Standard cargo clauses generally exclude delay-related losses and certain packing-related losses. The actual policy conditions and any agreed extensions determine coverage.'],
+  ['When should I arrange insurance?', 'Ideally before dispatch and before the intended insured transit begins. Contact your broker early to confirm that the insurer has accepted the risk and coverage is in place. A request for a quote is not confirmation of insurance.'],
+  ['Can goods sent by courier be insured?', 'It depends on the type and value of goods, courier arrangements and applicable insurance wording. Contact your broker to assess an appropriate cargo or parcel insurance option.'],
+];
+
+// Option values are the payload values sent to n8n.
+const currencies = ['USD', 'EUR', 'THB', 'VND', 'CNY', 'KHR', 'Other'];
+const transportModes = ['Sea', 'Air', 'Road', 'Multimodal', 'Other or unknown'];
+const frequencies = ['Single shipment', 'Regular shipments', 'Not sure'];
+const incoterms = ['EXW', 'FCA', 'FAS', 'FOB', 'CFR', 'CIF', 'CPT', 'CIP', 'DAP', 'DPU', 'DDP', 'Not sure'];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': pageUrl + '#service',
+      name: 'Marine Cargo Insurance in Cambodia',
+      serviceType: 'Marine cargo insurance brokerage',
+      description,
+      url: pageUrl,
+      provider: { '@id': 'https://www.agcambodia.com/#organization' },
+      areaServed: { '@type': 'Country', name: 'Cambodia' },
+      mainEntityOfPage: { '@id': pageUrl + '#webpage' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': pageUrl + '#breadcrumb',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: siteRoot },
+        { '@type': 'ListItem', position: 2, name: 'General Insurance', item: new URL('/general-insurance-in-cambodia/', Astro.site).toString() },
+        { '@type': 'ListItem', position: 3, name: 'Marine Cargo', item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': pageUrl + '#faq',
+      mainEntity: faq.map(([q, a]) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    },
+  ],
+};
 ---
 
-<BaseLayout
-  lang="en"
-  title="Marine Cargo Insurance in Cambodia | AG Cambodia"
-  description="Marine insurance covers the loss or damage of ships, cargo, terminals, and any transport by which property is transferred between origin and final destination."
-  quoteHref="#form"
->
+<BaseLayout lang="en" title={title} description={description} quoteHref="#form" ogImage={ogImage}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+
   <!-- Page hero -->
   <section class="page-hero">
     <div class="container">
@@ -18,51 +138,43 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <span aria-hidden="true">/</span>
             <a href="/general-insurance-in-cambodia/">General Insurance</a>
             <span aria-hidden="true">/</span>
-            <span>Marine Cargo</span>
+            <span aria-current="page">Marine Cargo</span>
           </nav>
           <p class="eyebrow eyebrow-light">General Insurance</p>
           <h1>Marine Cargo Insurance in Cambodia</h1>
-          <p class="hero-lead">Marine insurance covers the loss or damage of ships, cargo, terminals, and any transport by which property is transferred, acquired, or held between the points of origin and final destination.</p>
+          <p class="hero-lead">Your goods are exposed to new risks the moment they leave the warehouse. Whether you are importing equipment into Cambodia, exporting finished products or moving stock across borders, marine cargo insurance can protect the financial value of your shipments against insured loss or damage in transit.</p>
+          <p class="hero-lead">AG Cambodia helps businesses compare insurance options based on their goods, transport routes, contractual obligations and shipping frequency.</p>
           <div class="hero-ctas">
-            <a href="#form" class="btn btn-gold">Get a Quote</a>
-            <a href="tel:+85523998018" class="btn btn-outline-light">Call us</a>
+            <a href="#form" class="btn btn-gold">Request a Cargo Insurance Quote</a>
+            <a href="tel:+85523998018" class="btn btn-outline-light">Speak to an Advisor</a>
           </div>
         </div>
         <div class="page-hero-visual">
-          <img src="/assets/cargo-marine-insurance.webp" alt="Ship captain overlooking a container port" width="600" height="400" />
+          <img src="/assets/cargo-marine-insurance.webp" alt="Ship's officer on the deck of a loaded container vessel, with port cranes in the background" width="600" height="400" />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Article -->
+  <!-- What it covers -->
   <section class="section">
     <div class="container">
       <div class="article-grid">
         <div class="article-copy">
           <p class="eyebrow">Marine Cargo Insurance</p>
-          <h2>Protection from origin to destination</h2>
-          <p>Marine insurance covers the loss or damage of ships, cargo, terminals, and any transport or cargo by which property is transferred, acquired, or held between the points of origin and final destination.</p>
-          <p>Cargo insurance is a sub-branch of marine insurance, though Marine also includes onshore and offshore exposed property (container terminals, ports, oil platforms, pipelines), Hull, Marine Casualty, and Marine Liability.</p>
-          <p>As your broker, we look at what you ship, how often, on which routes and under which Incoterms. We then compare cargo cover from several insurers, for a single shipment or an annual open policy, and present you the most suitable options to choose from.</p>
-          <a href="#form" class="btn btn-gold">Get a Quote</a>
+          <h2>What does marine cargo insurance cover?</h2>
+          <p>Marine cargo insurance protects the goods being transported rather than the ship, aircraft or truck carrying them. Depending on the policy, protection can extend across sea freight, air freight, road transport and journeys involving several modes of transport.</p>
+          <p>Cover may extend from the dispatch warehouse to the destination warehouse, including certain loading, unloading or temporary storage exposures when provided for in the policy. The exact start and end of cover, geographic limits, exclusions and deductible must be checked before shipping.</p>
+          <a href="#form" class="btn btn-gold">Request a Cargo Insurance Quote</a>
         </div>
 
         <aside class="peril-card">
-          <h3>What marine insurance includes</h3>
+          <h3>Risks that can be insured</h3>
           <ul class="peril-list">
-            <li>Cargo Insurance</li>
-            <li>Hull Insurance</li>
-            <li>Marine Casualty</li>
-            <li>Marine Liability</li>
-            <li>Onshore &amp; Offshore Property</li>
+            {covered.map((li) => <li>{li}</li>)}
           </ul>
+          <p class="mc-card-note">Not every risk is covered under every policy. The cover you select and the policy wording decide what is insured.</p>
         </aside>
-      </div>
-
-      <div class="notice-box">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 8v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><circle cx="12" cy="16" r="0.9" fill="currentColor"></circle></svg>
-        <p><strong>Sending by mail or courier?</strong> When goods are transported by mail or courier, shipping insurance is used instead of marine cargo insurance.</p>
       </div>
     </div>
   </section>
@@ -71,31 +183,177 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <section class="section section-cream">
     <div class="container">
       <p class="eyebrow">Who needs it</p>
-      <h2>Protection for every link in the chain</h2>
-      <p class="section-lead">From the port to the warehouse, marine cargo insurance protects the value of goods in transit.</p>
+      <h2>Who needs marine cargo insurance in Cambodia?</h2>
 
-      <div class="cov-grid">
+      <div class="cov-grid cov-grid-4">
+        {audiences.map((item) => (
+          <article class="cov-card">
+            <span class="cov-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" set:html={icons[item.icon as keyof typeof icons]}></svg></span>
+            <span class="cov-tag">{item.tag}</span>
+            <h3>{item.h}</h3>
+            <p>{item.t}</p>
+            <a href="#form" class="link-arrow">Request a quote <span aria-hidden="true">→</span></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Routes -->
+  <section class="section">
+    <div class="container mc-narrow article-copy">
+      <p class="eyebrow">Routes</p>
+      <h2>Shipping goods to, from and within Cambodia</h2>
+      <p>A shipment may involve several transport legs: a sea freight arrival at Sihanoukville, delivery by truck to a Phnom Penh warehouse, air freight or road movements across the Thai or Vietnamese border. Each leg can create different exposures.</p>
+      <p>When reviewing a shipment, we consider the origin and destination, transport methods, planned transfers, packing, cargo characteristics and any storage during transit. These details help establish whether a single policy can cover the intended journey and where additional protection may be needed.</p>
+    </div>
+  </section>
+
+  <!-- Institute Cargo Clauses -->
+  <section class="section section-cream">
+    <div class="container mc-narrow">
+      <p class="eyebrow">Policy wordings</p>
+      <h2>Understanding Institute Cargo Clauses (A, B and C)</h2>
+      <p class="section-lead">Marine cargo policies commonly use standard Institute Cargo Clauses (ICC) to define insured risks. The choice of wording matters: a less expensive policy may provide substantially narrower protection.</p>
+
+      <div class="table-scroll mc-table">
+        <table class="data-table">
+          <caption class="visually-hidden">Common Institute Cargo Clauses and their general scope</caption>
+          <thead>
+            <tr><th scope="col">Clause</th><th scope="col">General scope</th></tr>
+          </thead>
+          <tbody>
+            {clauses.map(([c, s]) => (
+              <tr><th scope="row">{c}</th><td>{s}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="notice-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 8v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><circle cx="12" cy="16" r="0.9" fill="currentColor"></circle></svg>
+        <p><strong>"All risks" does not mean every loss is insured.</strong> The actual wording, applicable clause version, transport mode, extensions, insured value and deductible determine what can be claimed. Air shipments may use separate air cargo wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Single vs open cover -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Policy types</p>
+      <h2>Single shipment or annual open cover?</h2>
+
+      <div class="cov-grid cov-grid-2">
         <article class="cov-card">
-          <span class="cov-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 17c2 1.4 4.2 1.4 6 0 1.8 1.4 4.2 1.4 6 0 1.8 1.4 4.2 1.4 6 0M5 17V9l4-3h4l4 3v2M9 6v3M15 6v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-          <span class="cov-tag">Trade</span>
-          <h3>Importers &amp; Exporters</h3>
-          <p>Protect goods in transit between origin and destination, by sea, air, or land.</p>
-          <a href="#form" class="link-arrow">Get a Quote <span aria-hidden="true">→</span></a>
+          <span class="cov-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" set:html={icons.box}></svg></span>
+          <span class="cov-tag">Occasional shippers</span>
+          <h3>Single-shipment insurance</h3>
+          <p>For occasional imports, exports or one-off shipments, a policy can be arranged for a defined journey and insured value, subject to acceptance before the insured transit begins.</p>
         </article>
         <article class="cov-card">
-          <span class="cov-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V10l4-2v13M13 21V6l4-2v17M9 13h0M9 17h0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-          <span class="cov-tag">Logistics</span>
-          <h3>Freight &amp; Logistics</h3>
-          <p>Cover for cargo moving through your supply chain, from warehouse to final delivery.</p>
-          <a href="#form" class="link-arrow">Get a Quote <span aria-hidden="true">→</span></a>
+          <span class="cov-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" set:html={icons.calendar}></svg></span>
+          <span class="cov-tag">Regular shippers</span>
+          <h3>Annual or open-cover arrangements</h3>
+          <p>Businesses shipping regularly may benefit from an ongoing insurance arrangement under agreed terms. Depending on the contract, shipments may need to be declared individually or periodically, and limits per shipment or conveyance may apply.</p>
         </article>
-        <article class="cov-card">
-          <span class="cov-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M4 21h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-          <span class="cov-tag">Marine</span>
-          <h3>Vessel &amp; Terminal Operators</h3>
-          <p>Hull, casualty, and liability cover for ships, container terminals, and port infrastructure.</p>
-          <a href="#form" class="link-arrow">Get a Quote <span aria-hidden="true">→</span></a>
-        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Valuation + Incoterms -->
+  <section class="section section-cream">
+    <div class="container mc-two-col">
+      <div class="article-copy">
+        <p class="eyebrow">Insured value</p>
+        <h2>How much should you insure your cargo for?</h2>
+        <p>The insured value is generally based on the agreed commercial or invoice value of the goods. Freight, insurance costs, duties and an agreed additional percentage may be included where the policy and commercial contract allow.</p>
+        <p>Your broker can help establish the appropriate valuation basis, taking account of the invoice, delivery terms and insurer requirements.</p>
+      </div>
+      <div class="article-copy">
+        <p class="eyebrow">Contracts</p>
+        <h2>Incoterms, suppliers and letters of credit</h2>
+        <p>International sales contracts often use Incoterms® to allocate transport costs and the risk of loss between buyers and sellers. Some terms, including CIF and CIP, require the seller to arrange insurance under specified conditions, but the resulting insurance may not match every buyer's needs.</p>
+        <p>Cargo insurance documentation may also be required by a bank under a letter of credit or by a supplier contract. Share these requirements with your broker before shipment so that the proposed coverage and documentation can be assessed against the contract.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exclusions -->
+  <section class="section">
+    <div class="container article-grid">
+      <div class="article-copy">
+        <p class="eyebrow">Know the limits</p>
+        <h2>What is not covered by marine cargo insurance?</h2>
+        <p>Standard cargo wordings contain exclusions, and the list opposite shows common examples. The exact exclusions depend on the policy you arrange.</p>
+        <p>Temperature-controlled goods, high-value items, fragile cargo and special transport arrangements may require specific underwriting or additional terms. Discuss these needs before shipment.</p>
+        <a href="#form" class="btn btn-gold">Discuss your shipment</a>
+      </div>
+
+      <aside class="peril-card is-muted">
+        <h3>Common exclusions</h3>
+        <ul class="peril-list is-muted">
+          {exclusions.map((li) => <li>{li}</li>)}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Why AG Cambodia -->
+  <section class="section section-cream">
+    <div class="container">
+      <p class="eyebrow">Why choose AG Cambodia</p>
+      <h2>Why work with AG Cambodia?</h2>
+      <p class="section-lead">Established in Cambodia in 2006, AG Cambodia helps businesses assess insurance needs and compare suitable insurance arrangements. As a broker, we focus on the nature of your shipment and the risks your business faces rather than offering the same policy to every customer.</p>
+
+      <div class="cov-grid cov-grid-4">
+        {why.map((item) => (
+          <article class="cov-card">
+            <span class="cov-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" set:html={icons[item.icon as keyof typeof icons]}></svg></span>
+            <span class="cov-tag">{item.tag}</span>
+            <h3>{item.h}</h3>
+            <p>{item.t}</p>
+            {item.link && (
+              <a href={item.link.href} class="link-arrow">{item.link.label} <span aria-hidden="true">→</span></a>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Damaged cargo -->
+  <section class="section">
+    <div class="container mc-narrow article-copy">
+      <p class="eyebrow">Claims</p>
+      <h2>What should you do if cargo arrives damaged?</h2>
+      <ul class="check-list mc-steps">
+        {damageSteps.map((li) => <li>{li}</li>)}
+      </ul>
+      <p class="mc-after-list">The precise notification deadlines, required documents and survey arrangements depend on your policy and transport contract.</p>
+      <a href="/how-to-fill-an-insurance-claim-in-cambodia/" class="link-arrow">How to make an insurance claim <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- Other marine enquiries -->
+  <section class="section section-cream mc-compact">
+    <div class="container mc-narrow">
+      <h2>Other marine insurance enquiries</h2>
+      <p class="section-lead">Marine hull insurance, vessel liability, terminal property and freight forwarders' liability protect different interests from cargo insurance. If your business operates vessels, terminals or logistics facilities, <a href="tel:+85523998018">contact us</a> to discuss the relevant insurance requirements.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container car-faq-wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2>Marine cargo insurance: frequently asked questions</h2>
+      <div class="car-faq">
+        {faq.map(([q, a]) => (
+          <details class="car-faq-item">
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
       </div>
     </div>
   </section>
@@ -105,38 +363,33 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <div class="container quote-grid">
       <div class="quote-copy">
         <p class="eyebrow eyebrow-light">Get a quote</p>
-        <h2>Your free Marine Cargo quote within 24 hours</h2>
-        <p class="section-lead section-lead-light">Tell us about your shipment or fleet. Compare offers from multiple insurers with clear, professional advice.</p>
+        <h2>Request your marine cargo insurance quote</h2>
+        <p class="section-lead section-lead-light">Tell us what you are shipping, where it is going and how it will be transported. Our team will review your requirements and help you identify suitable insurance options.</p>
         <ul class="check-list check-list-light">
-          <li>We compare 15+ insurers to get you the best rate</li>
+          <li>We compare 15+ insurers for you</li>
           <li>Available in French and English</li>
-          <li>Officially licensed and registered in Cambodia</li>
-          <li>Fully confidential: your request is never spammed</li>
+          <li>Single shipments and regular shipping programmes</li>
         </ul>
         <div class="quote-cta-row">
           <a href="https://t.me/AGCambodia" class="btn btn-outline-light" target="_blank" rel="noopener">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 4 3 11l6 2m12-9-4 16-8-6m0 0 3-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 4 3 11l6 2m12-9-4 16-8-6m0 0 3-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             Telegram
           </a>
           <a href="tel:+85523998018" class="btn btn-outline-light">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1H7.7c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg>
-            Call us
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1H7.7c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+            Speak to an Advisor
           </a>
         </div>
       </div>
 
       <div class="quote-form-card">
-        <p class="quote-form-title">Get covered today</p>
-        <p class="quote-form-sub">Tell us a bit about your shipment and a broker will call you back within 24 hours.</p>
+        <p class="quote-form-title">Your shipment details</p>
+        <p class="quote-form-sub">A broker will contact you within 24 hours. Fields marked * are required.</p>
 
-        <div class="quote-tabs" role="tablist" aria-label="Insurance type">
-          <button type="button" class="quote-tab" role="tab" aria-selected="false">Health Insurance</button>
-          <button type="button" class="quote-tab" role="tab" aria-selected="false">Vehicle</button>
-          <button type="button" class="quote-tab" role="tab" aria-selected="false">Property</button>
-          <button type="button" class="quote-tab is-active" role="tab" aria-selected="true">Other</button>
-        </div>
-
-        <form id="quote-form" novalidate>
+        <!-- Dedicated cargo form: no type tabs. main.js sends data-insurance-type
+             as insuranceType and every enabled [data-payload] field under its key. -->
+        <form id="quote-form" novalidate data-insurance-type="Marine Cargo" data-success-message="Thank you. Your cargo insurance enquiry has been received. Our team will contact you to discuss your shipment.">
+          <input type="hidden" value="marine_cargo" data-payload="product" />
           <div class="form-row">
             <div class="form-field">
               <label for="firstName">First name *</label>
@@ -153,18 +406,79 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               <input id="email" name="email" type="email" required autocomplete="email" />
             </div>
             <div class="form-field">
-              <label for="phone">Phone / WhatsApp *</label>
-              <input id="phone" name="phone" type="tel" required autocomplete="tel" />
+              <label for="phone">Phone / WhatsApp</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="mcCompany">Company</label>
+              <input id="mcCompany" name="company" type="text" autocomplete="organization" data-payload="company" />
+            </div>
+            <div class="form-field">
+              <label for="mcCargoType">Type of goods *</label>
+              <input id="mcCargoType" name="cargoType" type="text" required placeholder="e.g. garments, machinery" data-payload="cargoType" />
+            </div>
+          </div>
+          <div class="form-row mc-value-row">
+            <div class="form-field">
+              <label for="mcCargoValue">Estimated cargo value *</label>
+              <input id="mcCargoValue" name="cargoValue" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="e.g. 50000" data-payload="cargoValue" />
+            </div>
+            <div class="form-field">
+              <label for="mcCurrency">Currency *</label>
+              <select id="mcCurrency" name="cargoCurrency" required data-payload="cargoCurrency">
+                {currencies.map((c) => <option value={c} selected={c === 'USD'}>{c}</option>)}
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="mcOrigin">Origin (city / country) *</label>
+              <input id="mcOrigin" name="origin" type="text" required placeholder="e.g. Shanghai, China" data-payload="origin" />
+            </div>
+            <div class="form-field">
+              <label for="mcDestination">Destination (city / country) *</label>
+              <input id="mcDestination" name="destination" type="text" required placeholder="e.g. Phnom Penh, Cambodia" data-payload="destination" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="mcTransport">Transport method *</label>
+              <select id="mcTransport" name="transportMode" required data-payload="transportMode">
+                <option value="">Select…</option>
+                {transportModes.map((m) => <option value={m}>{m}</option>)}
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="mcFrequency">Shipping frequency *</label>
+              <select id="mcFrequency" name="shipmentFrequency" required data-payload="shipmentFrequency">
+                <option value="">Select…</option>
+                {frequencies.map((f) => <option value={f}>{f}</option>)}
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="mcDispatch">Expected dispatch date</label>
+              <input id="mcDispatch" name="dispatchDate" type="date" data-payload="dispatchDate" />
+            </div>
+            <div class="form-field">
+              <label for="mcIncoterm">Incoterm</label>
+              <select id="mcIncoterm" name="incoterm" data-payload="incoterm">
+                <option value="">Select…</option>
+                {incoterms.map((t) => <option value={t}>{t}</option>)}
+              </select>
             </div>
           </div>
           <div class="form-field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="4"></textarea>
+            <label for="message">Additional information</label>
+            <textarea id="message" name="message" rows="4" placeholder="Packing, special handling, contract or letter of credit requirements"></textarea>
           </div>
-          <button type="submit" class="btn btn-gold btn-block">Request my free quote <span aria-hidden="true">→</span></button>
+          <button type="submit" class="btn btn-gold btn-block">Request my cargo insurance quote <span aria-hidden="true">→</span></button>
           <p class="form-note">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="1.5"></path></svg>
-            Your information is 100% confidential
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="1.5"></path></svg>
+            We use your details only to respond to your enquiry. Sending this form does not put insurance in place.
           </p>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
