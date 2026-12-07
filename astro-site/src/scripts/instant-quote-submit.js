@@ -1,18 +1,23 @@
-// Sends the short "instant health quote" form (EN + FR) to the same n8n
-// webhook as the long health questionnaire, so each request lands as a row
-// in the "AG Insurance – Health form submissions" Google Sheet. Keys are the
-// sheet's column headers; "Source page" tells the two forms apart.
-import { HEALTH_FORM_WEBHOOK_URL } from './health-form-submit.js';
+// Sends the short "instant health quote" form (EN + FR) to n8n, which
+// appends a row to the "Front Form - 2" tab of the "Health Insurance Web
+// Requests" sheet, the same tab the WordPress form (WPForms 5400) fills.
+// The existing estimate email runs from that tab, so the new rows must look
+// like the WordPress ones: DoB as M/D/YYYY, age in whole years, and "from"
+// holding the referrer. Workflow to import: project files
+// n8n/AGC-instant-health-quote-to-sheet.json.
+//
+// Sent urlencoded with mode "no-cors" (no CORS preflight); n8n parses it
+// into $json.body.
+export const INSTANT_QUOTE_WEBHOOK_URL =
+  'https://n8n.srv873866.hstgr.cloud/webhook/agc-instant-health-quote';
 
 function val(form, name) {
   const el = form.elements.namedItem(name);
   return el && 'value' in el ? String(el.value).trim() : '';
 }
 
-function pad(n) { return String(n).padStart(2, '0'); }
-
-// Returns YYYY-MM-DD, '' if incomplete, or null if the date doesn't exist
-// (e.g. 31 February).
+// Returns {d, m, y}, '' if incomplete, or null if the date doesn't exist
+// (e.g. 31 February) or is in the future.
 function dateOfBirth(form) {
   const d = Number(val(form, 'dobDay'));
   const m = Number(val(form, 'dobMonth'));
@@ -20,21 +25,30 @@ function dateOfBirth(form) {
   if (!d || !m || !y) return '';
   const date = new Date(Date.UTC(y, m - 1, d));
   if (date.getUTCMonth() !== m - 1 || date > new Date()) return null;
-  return y + '-' + pad(m) + '-' + pad(d);
+  return { d: d, m: m, y: y };
+}
+
+function ageOn(dob, today) {
+  let age = today.getFullYear() - dob.y;
+  const beforeBirthday =
+    today.getMonth() + 1 < dob.m ||
+    (today.getMonth() + 1 === dob.m && today.getDate() < dob.d);
+  return beforeBirthday ? age - 1 : age;
 }
 
 export function buildInstantQuotePayload(form, lang) {
+  const dob = dateOfBirth(form);
   return {
-    'Submitted at': new Date().toISOString(),
-    'Language': lang === 'fr' ? 'FR' : 'EN',
-    'Source page': window.location.origin + window.location.pathname,
-    'First name': val(form, 'firstName'),
-    'Last name': val(form, 'lastName'),
-    'Email': val(form, 'email'),
-    'Phone': val(form, 'phone'),
-    'Date of birth / age': dateOfBirth(form) || '',
-    // The instant quote prices one person; families use the questionnaire.
-    'Who needs cover': 'Just myself',
+    firstName: val(form, 'firstName'),
+    lastName: val(form, 'lastName'),
+    email: val(form, 'email'),
+    phone: val(form, 'phone'),
+    dob: dob ? dob.m + '/' + dob.d + '/' + dob.y : '',
+    age: dob ? String(ageOn(dob, new Date())) : '',
+    // Like WordPress's {url_referer}: where the visitor came from.
+    from: document.referrer || '',
+    page: window.location.origin + window.location.pathname,
+    language: lang === 'fr' ? 'FR' : 'EN',
   };
 }
 
@@ -75,7 +89,7 @@ function wire(form) {
     button.textContent = form.dataset.msgSending;
     setStatus(status, '', '');
 
-    fetch(HEALTH_FORM_WEBHOOK_URL, {
+    fetch(INSTANT_QUOTE_WEBHOOK_URL, {
       method: 'POST',
       mode: 'no-cors',
       keepalive: true,
