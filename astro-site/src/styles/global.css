@@ -1230,3 +1230,13 @@ h2 + h3 { margin-top: 18px; }
 @media (max-width: 760px) {
   .instant-band-inner { flex-direction: column; align-items: flex-start; }
 }
+
+/* ===================== /quote/ (instant-quote email landing) ===================== */
+.rep-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.rep-card { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; text-align: center; background: var(--white); }
+.rep-avatar { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: var(--navy-800); color: var(--white); font-size: 1.5rem; font-weight: 600; margin-bottom: 14px; }
+.rep-card h2 { font-size: 1.3rem; }
+.rep-meta { color: var(--gray-600); font-size: 0.9rem; margin-top: 4px; }
+.rep-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 18px; }
+.rep-phone { font-weight: 600; color: var(--ink-700); }
+@media (max-width: 760px) { .rep-grid { grid-template-columns: 1fr; } }
