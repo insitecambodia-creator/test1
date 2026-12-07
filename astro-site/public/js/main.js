@@ -195,6 +195,9 @@
   // (leading 0 dropped) and prefixed with +855; an explicit "+countrycode"
   // typed by the person (e.g. an expat's +33...) is preserved as-is.
   function formatPhoneForSubmit(raw) {
+    // Optional phone fields (e.g. the marine cargo form) may be left empty:
+    // send nothing rather than a bare "+855".
+    if (!raw || !raw.replace(/\D/g, '')) return '';
     var hasPlus = raw.trim().charAt(0) === '+';
     var digits = raw.replace(/\D/g, '');
     if (!hasPlus) {
