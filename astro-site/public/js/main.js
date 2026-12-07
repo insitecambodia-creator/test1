@@ -195,6 +195,9 @@
   // (leading 0 dropped) and prefixed with +855; an explicit "+countrycode"
   // typed by the person (e.g. an expat's +33...) is preserved as-is.
   function formatPhoneForSubmit(raw) {
+    // Optional phone fields (e.g. the marine cargo form) may be left empty:
+    // send nothing rather than a bare "+855".
+    if (!raw || !raw.replace(/\D/g, '')) return '';
     var hasPlus = raw.trim().charAt(0) === '+';
     var digits = raw.replace(/\D/g, '');
     if (!hasPlus) {
@@ -269,7 +272,11 @@
       form.querySelectorAll('[data-payload]').forEach(function (el) {
         if (el.disabled) return;
         var key = el.dataset.payload;
-        if (el.type === 'checkbox') {
+        if (el.type === 'checkbox' && el.hasAttribute('data-payload-multi')) {
+          // Checkbox groups (e.g. desired cover on the home page): ticked
+          // values joined into one comma-separated string.
+          if (el.checked) payload[key] = payload[key] ? payload[key] + ', ' + el.value : el.value;
+        } else if (el.type === 'checkbox') {
           if (el.checked) payload[key] = el.value;
         } else if (!(key in payload) || !payload[key]) {
           payload[key] = el.value.trim();
