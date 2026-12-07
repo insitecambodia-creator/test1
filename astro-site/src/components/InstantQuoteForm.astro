@@ -1,0 +1,142 @@
+---
+// Short "instant health quote" form (first/last name, email, phone, date of
+// birth), matching the live WordPress form on
+// /instant-health-insurance-quote-cambodia/. Submissions go to the same n8n
+// webhook and Google Sheet as the long health questionnaire; see
+// src/scripts/instant-quote-submit.js.
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+
+const t = fr
+  ? {
+      title: 'Votre devis santé en 2 minutes',
+      sub: 'Comparez 3 formules internationales : APRIL, ACS et LUMA.',
+      firstName: 'Prénom',
+      lastName: 'Nom',
+      email: 'E-mail *',
+      phone: 'Téléphone / WhatsApp *',
+      dob: 'Date de naissance *',
+      day: 'Jour', month: 'Mois', year: 'Année',
+      months: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+      submit: 'Recevoir mon devis',
+      note: 'Gratuit, sans engagement. Vos coordonnées servent uniquement à préparer votre devis.',
+      sending: 'Envoi en cours…',
+      required: 'Merci de remplir les champs obligatoires (*).',
+      invalidDate: 'Cette date de naissance n’existe pas.',
+      error: 'L’envoi a échoué. Réessayez, ou contactez-nous au +855 23 998 018.',
+      thanksTitle: 'Merci{name} !',
+      thanksText: 'Votre demande est bien reçue. Surveillez votre boîte e-mail : votre estimation arrive dans quelques minutes.',
+      familyText: 'Vous souhaitez couvrir votre conjoint ou vos enfants ?',
+      familyLink: 'Demander un devis famille sur mesure',
+      familyHref: '/fr/health-insurance-cambodia/long-term-insurance-cambodia-for-expats/form/',
+    }
+  : {
+      title: 'Your health quote in 2 minutes',
+      sub: 'Compare 3 international plans: APRIL, ACS and LUMA.',
+      firstName: 'First name',
+      lastName: 'Last name',
+      email: 'Email *',
+      phone: 'Phone / WhatsApp *',
+      dob: 'Date of birth *',
+      day: 'Day', month: 'Month', year: 'Year',
+      months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+      submit: 'Get my instant quote',
+      note: 'Free, no commitment. Your details are used only to prepare your quote.',
+      sending: 'Sending…',
+      required: 'Please fill in the required fields (*).',
+      invalidDate: 'That date of birth does not exist.',
+      error: 'Something went wrong. Please try again, or call us on +855 23 998 018.',
+      thanksTitle: 'Thank you{name}!',
+      thanksText: 'We have your request. Check your email: your estimate will arrive within minutes.',
+      familyText: 'Want to cover your partner or children too?',
+      familyLink: 'Get a tailored family quote',
+      familyHref: '/health-insurance-cambodia/long-term-insurance-cambodia-for-expats/form/',
+    };
+
+const thisYear = new Date().getFullYear();
+const years = Array.from({ length: thisYear - 1920 + 1 }, (_, i) => thisYear - i);
+const days = Array.from({ length: 31 }, (_, i) => i + 1);
+---
+
+<div class="quote-form-card instant-quote-card">
+  <form
+    class="instant-quote-form"
+    novalidate
+    data-lang={lang}
+    data-msg-sending={t.sending}
+    data-msg-required={t.required}
+    data-msg-invalid-date={t.invalidDate}
+    data-msg-error={t.error}
+    data-thanks-title={t.thanksTitle}
+  >
+    <p class="quote-form-title">{t.title}</p>
+    <p class="quote-form-sub">{t.sub}</p>
+
+    <div class="form-row">
+      <div class="form-field">
+        <label for={`iq-firstName-${lang}`}>{t.firstName}</label>
+        <input id={`iq-firstName-${lang}`} name="firstName" type="text" autocomplete="given-name" />
+      </div>
+      <div class="form-field">
+        <label for={`iq-lastName-${lang}`}>{t.lastName}</label>
+        <input id={`iq-lastName-${lang}`} name="lastName" type="text" autocomplete="family-name" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-field">
+        <label for={`iq-email-${lang}`}>{t.email}</label>
+        <input id={`iq-email-${lang}`} name="email" type="email" required autocomplete="email" />
+      </div>
+      <div class="form-field">
+        <label for={`iq-phone-${lang}`}>{t.phone}</label>
+        <input id={`iq-phone-${lang}`} name="phone" type="tel" required autocomplete="tel" />
+      </div>
+    </div>
+
+    <fieldset class="form-choice iq-dob">
+      <legend>{t.dob}</legend>
+      <div class="form-row form-row-3">
+        <div class="form-field">
+          <select name="dobDay" required aria-label={t.day} autocomplete="bday-day">
+            <option value="">{t.day}</option>
+            {days.map((d) => <option value={d}>{d}</option>)}
+          </select>
+        </div>
+        <div class="form-field">
+          <select name="dobMonth" required aria-label={t.month} autocomplete="bday-month">
+            <option value="">{t.month}</option>
+            {t.months.map((m, i) => <option value={i + 1}>{m}</option>)}
+          </select>
+        </div>
+        <div class="form-field">
+          <select name="dobYear" required aria-label={t.year} autocomplete="bday-year">
+            <option value="">{t.year}</option>
+            {years.map((y) => <option value={y}>{y}</option>)}
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <button type="submit" class="btn btn-gold btn-block">{t.submit} <span aria-hidden="true">→</span></button>
+    <p class="form-note">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="1.5"></path></svg>
+      {t.note}
+    </p>
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+
+  <div class="instant-quote-thanks" hidden tabindex="-1">
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.5"></circle><path d="m7 12.5 3.2 3.2L17 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    <p class="quote-form-title iq-thanks-title"></p>
+    <p>{t.thanksText}</p>
+    <p class="iq-family">{t.familyText} <a class="link-arrow iq-family-link" href={t.familyHref} data-base-href={t.familyHref}>{t.familyLink} <span aria-hidden="true">→</span></a></p>
+  </div>
+</div>
+
+<script>
+  import { initInstantQuoteForms } from '../scripts/instant-quote-submit.js';
+  initInstantQuoteForms();
+</script>

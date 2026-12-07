@@ -1206,3 +1206,27 @@ h2 + h3 { margin-top: 18px; }
 .section-blue .article-copy p { color: rgba(255,255,255,0.82); }
 .section-blue .peril-card { background: var(--white); border-color: transparent; }
 .plan-card-desc + .plan-card-desc { margin-top: 12px; }
+
+/* ===================== Instant health quote ===================== */
+.instant-hero .quote-grid { align-items: center; }
+.instant-hero .breadcrumb { margin-bottom: 18px; }
+.instant-family-note { margin-top: 26px; color: rgba(255,255,255,0.75); font-size: 0.92rem; max-width: 52ch; }
+.instant-family-note a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+.iq-dob .form-row { margin-bottom: 0; }
+.instant-quote-form .form-field [aria-invalid="true"] { border-color: #c0392b; }
+.instant-quote-thanks { text-align: center; padding: 12px 4px; color: var(--ink-700); }
+.instant-quote-thanks:focus { outline: none; }
+.instant-quote-thanks svg { color: #2f8f5b; margin: 0 auto 12px; display: block; }
+.instant-quote-thanks .quote-form-title { margin-bottom: 8px; }
+.instant-quote-thanks .iq-family { margin-top: 18px; font-size: 0.9rem; color: var(--gray-600); }
+.instant-quote-thanks .iq-family .link-arrow { display: inline-flex; margin-top: 6px; }
+.instant-plan-links { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: 26px; }
+
+.instant-band { background: var(--cream-50); border-bottom: 1px solid var(--border); padding: 36px 0; }
+.instant-band-inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.instant-band h2 { font-size: clamp(1.4rem, 2.6vw, 1.8rem); margin-top: 4px; }
+.instant-band p:not(.eyebrow) { color: var(--gray-600); margin-top: 8px; max-width: 60ch; }
+.instant-band .btn { flex-shrink: 0; }
+@media (max-width: 760px) {
+  .instant-band-inner { flex-direction: column; align-items: flex-start; }
+}
