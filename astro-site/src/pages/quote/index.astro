@@ -1,0 +1,59 @@
+---
+// Landing page for the "Get my personal quote" button in the instant-quote
+// email sent by n8n (AGC Homepage Form via sheet). The email links to
+// /quote?Fname=...&Lname=..., so the greeting is filled in from the URL.
+// Matches the WordPress /quote/ page. Kept out of search results.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const reps = [
+  { name: 'Marie', office: 'Head Office', langs: 'English, French', telegram: 'Marie_AGCambodia', phone: '+855 69 635 985' },
+  { name: 'Sokchan', office: 'Head Office', langs: 'English, French, Khmer', telegram: 'Soktchan', phone: '+855 93 985 885' },
+  { name: 'Marc', office: 'Siem Reap', langs: 'English, French', telegram: 'Marc_AGCambodia', phone: '+855 81 545 473' },
+];
+---
+
+<BaseLayout
+  lang="en"
+  title="Your Health Insurance Quote | AG Cambodia"
+  description="Thank you for your interest in our insurance offers. Contact one of our representatives in Phnom Penh or Siem Reap."
+  noindex
+  hreflang={false}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow eyebrow-light">Your quote</p>
+      <h1 id="quote-greeting">Good day</h1>
+      <p class="hero-lead">Thank you very much for your interest in our insurance offers. We are studying your plans. You can contact our representatives directly.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="rep-grid">
+        {reps.map((r) => (
+          <article class="rep-card">
+            <span class="rep-avatar" aria-hidden="true">{r.name[0]}</span>
+            <h2>{r.name}</h2>
+            <p class="rep-meta">{r.office} ({r.langs})</p>
+            <div class="rep-actions">
+              <a class="btn btn-gold" href={`https://t.me/${r.telegram}`} target="_blank" rel="noopener">Telegram</a>
+              <a class="rep-phone" href={`tel:${r.phone.replace(/\s/g, '')}`}>{r.phone}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const name = [params.get('Fname'), params.get('Lname')]
+    .map((v) => (v || '').trim())
+    .filter(Boolean)
+    .join(' ');
+  if (name) {
+    const h1 = document.getElementById('quote-greeting');
+    if (h1) h1.textContent = 'Good day ' + name;
+  }
+</script>
