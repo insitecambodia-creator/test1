@@ -52,6 +52,26 @@ export function buildInstantQuotePayload(form, lang) {
   };
 }
 
+// Fire and forget: the thank-you shows at once instead of waiting for n8n
+// to answer (it can take many seconds). sendBeacon queues the request in the
+// browser, which delivers it even if the visitor leaves the page; a
+// urlencoded body needs no CORS preflight. Older browsers fall back to a
+// keepalive fetch that is not awaited. With no-cors the response was opaque
+// anyway, so nothing is lost by not waiting: check n8n's Executions list.
+function send(payload) {
+  const body = new URLSearchParams(payload);
+  try {
+    if (navigator.sendBeacon && navigator.sendBeacon(INSTANT_QUOTE_WEBHOOK_URL, body)) return;
+  } catch (e) { /* fall through */ }
+  fetch(INSTANT_QUOTE_WEBHOOK_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    keepalive: true,
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: body,
+  }).catch(function () {});
+}
+
 function setStatus(el, text, kind) {
   el.textContent = text;
   el.className = 'form-status' + (kind ? ' ' + kind : '');
@@ -84,42 +104,29 @@ function wire(form) {
       return;
     }
 
-    const original = button.innerHTML;
     button.disabled = true;
     button.textContent = form.dataset.msgSending;
     setStatus(status, '', '');
 
-    fetch(INSTANT_QUOTE_WEBHOOK_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      keepalive: true,
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(buildInstantQuotePayload(form, lang)),
-    })
-      .then(function () {
-        if (window.dataLayer) {
-          window.dataLayer.push({ event: 'instant_health_quote_submit', language: lang });
-        }
-        const first = val(form, 'firstName');
-        thanks.querySelector('.iq-thanks-title').textContent =
-          form.dataset.thanksTitle.replace('{name}', first ? ', ' + first : '');
-        // Pre-fill the family questionnaire with the contact details.
-        const link = thanks.querySelector('.iq-family-link');
-        const params = new URLSearchParams();
-        ['firstName', 'lastName', 'email', 'phone'].forEach(function (k) {
-          const v = val(form, k);
-          if (v) params.set(k, v);
-        });
-        link.href = link.dataset.baseHref + (params.toString() ? '?' + params : '');
-        form.hidden = true;
-        thanks.hidden = false;
-        thanks.focus();
-      })
-      .catch(function () {
-        button.disabled = false;
-        button.innerHTML = original;
-        setStatus(status, form.dataset.msgError, 'error');
-      });
+    send(buildInstantQuotePayload(form, lang));
+    if (window.dataLayer) {
+      window.dataLayer.push({ event: 'instant_health_quote_submit', language: lang });
+    }
+
+    const first = val(form, 'firstName');
+    thanks.querySelector('.iq-thanks-title').textContent =
+      form.dataset.thanksTitle.replace('{name}', first ? ', ' + first : '');
+    // Pre-fill the family questionnaire with the contact details.
+    const link = thanks.querySelector('.iq-family-link');
+    const params = new URLSearchParams();
+    ['firstName', 'lastName', 'email', 'phone'].forEach(function (k) {
+      const v = val(form, k);
+      if (v) params.set(k, v);
+    });
+    link.href = link.dataset.baseHref + (params.toString() ? '?' + params : '');
+    form.hidden = true;
+    thanks.hidden = false;
+    thanks.focus();
   });
 }
 
