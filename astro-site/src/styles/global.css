@@ -1240,3 +1240,8 @@ h2 + h3 { margin-top: 18px; }
 .rep-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 18px; }
 .rep-phone { font-weight: 600; color: var(--ink-700); }
 @media (max-width: 760px) { .rep-grid { grid-template-columns: 1fr; } }
+
+/* Lightning bolt on "Instant quote" buttons */
+.btn-icon-bolt { color: var(--gold-500); fill: rgba(217,165,33,0.18); flex-shrink: 0; }
+.btn-icon-bolt path { fill: inherit; }
+.btn-outline-light:hover .btn-icon-bolt { fill: var(--gold-500); }
