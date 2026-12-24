@@ -1,10 +1,10 @@
 (function () {
-  // n8n Webhook URL for the quote form.
-  var QUOTE_FORM_WEBHOOK_URL = 'https://n8n.srv873866.hstgr.cloud/webhook/quote-request';
+  // Forms post to this site, and worker/index.js passes them on to n8n.
+  var QUOTE_FORM_WEBHOOK_URL = '/api/forms/quote';
   // Vehicle-tab requests go to their own workflow, which adds a row to the
-  // "Auto insurance" tab of the "Health Insurance Web Requests" sheet. The
-  // existing "AGC Vehicle Insurance" workflow picks the row up from there.
-  var VEHICLE_QUOTE_WEBHOOK_URL = 'https://n8n.srv873866.hstgr.cloud/webhook/agc-vehicle-quote';
+  // "Auto insurance" tab of the "Health Insurance Web Requests" sheet and
+  // alerts the team.
+  var VEHICLE_QUOTE_WEBHOOK_URL = '/api/forms/vehicle';
 
   // Footer year
   var yearEl = document.getElementById('year');
@@ -307,40 +307,60 @@
       status.className = 'form-status';
 
       var isVehicleRequest = !!(vehicleFields && !vehicleFields.hidden);
+      var isHealthRequest = activeTab === tabs[0];
+      var settled = false;
+      var thanked = false;
+
+      // Health Insurance is always the first tab (language-independent,
+      // labels differ between EN/FR, position doesn't). For that lead,
+      // forward straight into the detailed health questionnaire instead
+      // of showing the inline "thanks" message, carrying the contact
+      // details over via the URL so the person doesn't retype them.
+      function showThanks() {
+        if (thanked) return;
+        thanked = true;
+        if (isHealthRequest) {
+          var params = new URLSearchParams({
+            firstName: payload.firstName,
+            lastName: payload.lastName,
+            email: payload.email,
+            phone: payload.phone
+          });
+          var formPrefix = (document.documentElement.lang || 'en').toLowerCase() === 'fr' ? '/fr' : '';
+          window.location.href = formPrefix + '/health-insurance-cambodia/long-term-insurance-cambodia-for-expats/form/?' + params.toString();
+          return;
+        }
+        status.textContent = successMessage;
+        status.className = 'form-status success';
+        if (submitBtn) submitBtn.innerHTML = submitLabel;
+      }
+
+      // n8n can take a long time to answer, so the visitor waits 4 seconds at
+      // most. The button stays disabled until the answer is in, and a failure
+      // after that point still replaces the thanks with the error.
+      var timer = setTimeout(function () { if (!settled) showThanks(); }, 4000);
+
+      // keepalive lets the request finish when the health tab moves on to the
+      // questionnaire.
       fetch(isVehicleRequest ? VEHICLE_QUOTE_WEBHOOK_URL : QUOTE_FORM_WEBHOOK_URL, {
         method: 'POST',
+        keepalive: true,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       })
         .then(function (res) {
           if (!res.ok) throw new Error('Request failed: ' + res.status);
-
-          // Health Insurance is always the first tab (language-independent —
-          // labels differ between EN/FR, position doesn't). For that lead,
-          // forward straight into the detailed health questionnaire instead
-          // of showing the inline "thanks" message, carrying the contact
-          // details over via the URL so the person doesn't retype them.
-          if (activeTab === tabs[0]) {
-            var params = new URLSearchParams({
-              firstName: payload.firstName,
-              lastName: payload.lastName,
-              email: payload.email,
-              phone: payload.phone
-            });
-            var formPrefix = (document.documentElement.lang || 'en').toLowerCase() === 'fr' ? '/fr' : '';
-            window.location.href = formPrefix + '/health-insurance-cambodia/long-term-insurance-cambodia-for-expats/form/?' + params.toString();
-            return;
-          }
-
-          status.textContent = successMessage;
-          status.className = 'form-status success';
-          form.reset();
+          settled = true;
+          showThanks();
+          if (!isHealthRequest) form.reset();
         })
         .catch(function () {
+          settled = true;
           status.textContent = 'Something went wrong. Please call us or message us on Telegram instead.';
           status.className = 'form-status error';
         })
         .finally(function () {
+          clearTimeout(timer);
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.innerHTML = submitLabel;

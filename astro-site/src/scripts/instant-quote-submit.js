@@ -6,9 +6,9 @@
 // holding the referrer. Workflow to import: project files
 // n8n/AGC-instant-health-quote-to-sheet.json.
 //
-// Sent urlencoded (no CORS preflight); n8n parses it into $json.body.
-export const INSTANT_QUOTE_WEBHOOK_URL =
-  'https://n8n.srv873866.hstgr.cloud/webhook/agc-instant-health-quote';
+// Posted urlencoded to this site; worker/index.js passes it on to n8n, which
+// parses it into $json.body.
+export const INSTANT_QUOTE_WEBHOOK_URL = '/api/forms/instant-health-quote';
 
 function val(form, name) {
   const el = form.elements.namedItem(name);
@@ -58,9 +58,8 @@ const MAX_WAIT_MS = 4000;
 // Resolves when n8n accepts the request; rejects when it is blocked, the
 // network fails, or n8n refuses it (e.g. 404 when the workflow is off).
 // A plain fetch rather than sendBeacon: some ad blockers drop beacons, and a
-// dropped beacon can't be detected. The response is readable because the
-// webhook node allows all origins; a urlencoded body needs no preflight.
-// keepalive lets the request finish if the visitor leaves the page.
+// dropped beacon can't be detected. keepalive lets the request finish if the
+// visitor leaves the page.
 function send(payload) {
   return fetch(INSTANT_QUOTE_WEBHOOK_URL, {
     method: 'POST',

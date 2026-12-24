@@ -4,11 +4,10 @@
 //
 // The payload keys are exactly the sheet's column headers, so the n8n
 // Google Sheets node can map each column to the field of the same name.
-// It is sent as application/x-www-form-urlencoded with mode "no-cors": a
-// "simple" request needs no CORS preflight, and n8n parses it into $json.body.
+// It is posted urlencoded to this site; worker/index.js passes it on to n8n,
+// which parses it into $json.body.
 
-export const HEALTH_FORM_WEBHOOK_URL =
-  'https://n8n.srv873866.hstgr.cloud/webhook/bbf6bb42-9b7e-4bed-b537-a66d77798666';
+export const HEALTH_FORM_WEBHOOK_URL = '/api/forms/health-questionnaire';
 
 // Radio/checkbox values are the same codes on the EN and FR pages; write
 // them to the sheet in English so every row reads the same way.
@@ -113,16 +112,16 @@ export function buildHealthFormPayload(form, lang) {
   };
 }
 
-// Resolves when the request has left the browser; rejects on a network
-// failure (offline, DNS, blocked). With no-cors the response is opaque, so
-// an n8n-side error can't be seen here; check n8n's Executions list.
+// Resolves when n8n accepts the answers; rejects on a network failure or when
+// n8n refuses them.
 export function submitHealthForm(form, lang) {
   const body = new URLSearchParams(buildHealthFormPayload(form, lang));
   return fetch(HEALTH_FORM_WEBHOOK_URL, {
     method: 'POST',
-    mode: 'no-cors',
     keepalive: true,
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: body,
+  }).then(function (res) {
+    if (!res.ok) throw new Error('Request failed: ' + res.status);
   });
 }
