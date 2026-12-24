@@ -278,7 +278,7 @@ const backHref = '/fr/health-insurance-cambodia/long-term-insurance-cambodia-for
         invalid.reportValidity();
         return;
       }
-      // Last question: send the answers to n8n, then show the thank-you step.
+      // Last question: send the answers to n8n, then open the thank-you page.
       if (currentIndex === totalSteps - 1) {
         submitting = true;
         submitError.hidden = true;
@@ -286,8 +286,10 @@ const backHref = '/fr/health-insurance-cambodia/long-term-insurance-cambodia-for
         nextBtn.disabled = true;
         nextBtn.textContent = 'Envoi…';
         submitHealthForm(form, 'fr').then(function () {
+          // The on-page thank-you is what the visitor finds when going back.
           currentIndex++;
           renderStep();
+          window.agcThankYou('health', { firstName: form.elements.namedItem('firstName').value.trim() });
         }).catch(function () {
           submitError.hidden = false;
           nextBtn.textContent = nextLabel;

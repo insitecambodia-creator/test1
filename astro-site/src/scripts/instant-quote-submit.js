@@ -139,13 +139,19 @@ function wire(form) {
     link.href = link.dataset.baseHref + (params.toString() ? '?' + params : '');
 
     const timer = setTimeout(showThanks, MAX_WAIT_MS);
-    send(buildInstantQuotePayload(form, lang)).then(
+    const payload = buildInstantQuotePayload(form, lang);
+    send(payload).then(
       function () {
         clearTimeout(timer);
+        // Delivered: on to the thank-you page, which also reports the
+        // conversion. The in-card thanks stays for a visitor who goes back.
         showThanks();
-        if (window.dataLayer) {
-          window.dataLayer.push({ event: 'instant_health_quote_submit', language: lang });
-        }
+        const age = Number(payload.age);
+        window.agcThankYou('instant-health', {
+          firstName: first,
+          // Same limits as the n8n workflow: others get no automatic estimate.
+          variant: age >= 18 && age <= 64 ? '' : 'instant-health-review',
+        });
       },
       function () {
         clearTimeout(timer);

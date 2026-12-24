@@ -1288,3 +1288,10 @@ h2 + h3 { margin-top: 18px; }
 .btn-icon-bolt { color: var(--gold-500); fill: rgba(217,165,33,0.18); flex-shrink: 0; }
 .btn-icon-bolt path { fill: inherit; }
 .btn-outline-light:hover .btn-icon-bolt { fill: var(--gold-500); }
+
+/* ===================== Thank-you page ===================== */
+.ty-hero .ty-check { color: #6fd19b; margin-bottom: 20px; }
+.ty-steps { list-style: none; margin-top: 36px; }
+.ty-steps h3 { margin-bottom: 6px; }
+/* Nothing to read after the next steps: no blog posts in this page's footer. */
+main:has(#thank-you) ~ footer .footer-posts { display: none; }
