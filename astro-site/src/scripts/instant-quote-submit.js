@@ -149,7 +149,6 @@ function wire(form) {
         const age = Number(payload.age);
         window.agcThankYou('instant-health', {
           firstName: first,
-          contact: Object.fromEntries(params),
           // Same limits as the n8n workflow: others get no automatic estimate.
           variant: age >= 18 && age <= 64 ? '' : 'instant-health-review',
         });

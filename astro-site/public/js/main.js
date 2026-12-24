@@ -248,37 +248,6 @@
     return match ? match[1] : 'general';
   }
 
-  // Lines shown back to the visitor on the thank-you page, as they read in
-  // the form (so in the page's language).
-  function requestRecap(form, payload) {
-    function shown(name) {
-      var el = form.elements.namedItem(name);
-      if (!el || !el.value) return '';
-      return el.tagName === 'SELECT' ? el.options[el.selectedIndex].text : el.value.trim();
-    }
-    function usd(value) {
-      return value && !isNaN(value) ? Number(value).toLocaleString(isFr ? 'fr-FR' : 'en-US') + ' USD' : '';
-    }
-    if (payload.vehicleModel) {
-      var coverage = form.querySelector('input[name="coverageType"]:checked');
-      return [
-        ['vehicle', [payload.vehicleBrand === 'Other' ? '' : payload.vehicleBrand, payload.vehicleModel, payload.vehicleYear].join(' ').trim()],
-        ['value', usd(payload.vehicleValueUsd)],
-        ['location', payload.vehicleLocation],
-        ['coverage', coverage ? coverage.closest('label').textContent.trim() : '']
-      ];
-    }
-    if (payload.projectType) {
-      return [
-        ['project', shown('projectType')],
-        ['location', payload.projectLocation],
-        ['value', usd(payload.contractValueUsd)],
-        ['start', payload.startDate]
-      ];
-    }
-    return [];
-  }
-
   // Quote form submit — posts to an n8n Webhook
   var form = document.getElementById('quote-form');
   var status = document.getElementById('form-status');
@@ -363,7 +332,7 @@
       var thanked = false;
       // Read now: the form may be changed or reset before the answer is in.
       var origin = requestOrigin(Array.prototype.indexOf.call(tabs, activeTab));
-      var details = { firstName: payload.firstName.trim(), recap: requestRecap(form, payload) };
+      var details = { firstName: payload.firstName.trim() };
 
       // Health Insurance is always the first tab (language-independent,
       // labels differ between EN/FR, position doesn't). For that lead,
