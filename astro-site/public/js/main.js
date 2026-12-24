@@ -307,40 +307,61 @@
       status.className = 'form-status';
 
       var isVehicleRequest = !!(vehicleFields && !vehicleFields.hidden);
+      var isHealthRequest = activeTab === tabs[0];
+      var settled = false;
+      var thanked = false;
+
+      // Health Insurance is always the first tab (language-independent,
+      // labels differ between EN/FR, position doesn't). For that lead,
+      // forward straight into the detailed health questionnaire instead
+      // of showing the inline "thanks" message, carrying the contact
+      // details over via the URL so the person doesn't retype them.
+      function showThanks() {
+        if (thanked) return;
+        thanked = true;
+        if (isHealthRequest) {
+          var params = new URLSearchParams({
+            firstName: payload.firstName,
+            lastName: payload.lastName,
+            email: payload.email,
+            phone: payload.phone
+          });
+          var formPrefix = (document.documentElement.lang || 'en').toLowerCase() === 'fr' ? '/fr' : '';
+          window.location.href = formPrefix + '/health-insurance-cambodia/long-term-insurance-cambodia-for-expats/form/?' + params.toString();
+          return;
+        }
+        status.textContent = successMessage;
+        status.className = 'form-status success';
+        if (submitBtn) submitBtn.innerHTML = submitLabel;
+      }
+
+      // n8n can take a long time to answer, so the visitor waits 4 seconds at
+      // most. The button stays disabled until the answer is in, and a failure
+      // after that point still replaces the thanks with the error.
+      var timer = setTimeout(function () { if (!settled) showThanks(); }, 4000);
+
+      // Sent urlencoded: no CORS preflight, so one round trip instead of two.
+      // n8n parses it into the same $json.body keys as JSON. keepalive lets it
+      // finish when the health tab moves on to the questionnaire.
       fetch(isVehicleRequest ? VEHICLE_QUOTE_WEBHOOK_URL : QUOTE_FORM_WEBHOOK_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        keepalive: true,
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(payload)
       })
         .then(function (res) {
           if (!res.ok) throw new Error('Request failed: ' + res.status);
-
-          // Health Insurance is always the first tab (language-independent —
-          // labels differ between EN/FR, position doesn't). For that lead,
-          // forward straight into the detailed health questionnaire instead
-          // of showing the inline "thanks" message, carrying the contact
-          // details over via the URL so the person doesn't retype them.
-          if (activeTab === tabs[0]) {
-            var params = new URLSearchParams({
-              firstName: payload.firstName,
-              lastName: payload.lastName,
-              email: payload.email,
-              phone: payload.phone
-            });
-            var formPrefix = (document.documentElement.lang || 'en').toLowerCase() === 'fr' ? '/fr' : '';
-            window.location.href = formPrefix + '/health-insurance-cambodia/long-term-insurance-cambodia-for-expats/form/?' + params.toString();
-            return;
-          }
-
-          status.textContent = successMessage;
-          status.className = 'form-status success';
-          form.reset();
+          settled = true;
+          showThanks();
+          if (!isHealthRequest) form.reset();
         })
         .catch(function () {
+          settled = true;
           status.textContent = 'Something went wrong. Please call us or message us on Telegram instead.';
           status.className = 'form-status error';
         })
         .finally(function () {
+          clearTimeout(timer);
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.innerHTML = submitLabel;
