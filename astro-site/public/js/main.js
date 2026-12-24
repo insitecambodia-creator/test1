@@ -1,6 +1,10 @@
 (function () {
   // n8n Webhook URL for the quote form.
   var QUOTE_FORM_WEBHOOK_URL = 'https://n8n.srv873866.hstgr.cloud/webhook/quote-request';
+  // Vehicle-tab requests go to their own workflow, which adds a row to the
+  // "Auto insurance" tab of the "Health Insurance Web Requests" sheet. The
+  // existing "AGC Vehicle Insurance" workflow picks the row up from there.
+  var VEHICLE_QUOTE_WEBHOOK_URL = 'https://n8n.srv873866.hstgr.cloud/webhook/agc-vehicle-quote';
 
   // Footer year
   var yearEl = document.getElementById('year');
@@ -68,14 +72,33 @@
   var vehicleBrands = ['Toyota', 'Lexus', 'Ford', 'Hyundai', 'Kia', 'Honda', 'Mazda', 'Mitsubishi',
     'Nissan', 'Isuzu', 'Suzuki', 'Mercedes-Benz', 'BMW', 'Audi', 'Volkswagen', 'Land Rover',
     'Porsche', 'Volvo', 'Chevrolet', 'BYD', 'Tesla'];
+  // Same list and order as the live site's vehicle form.
   var vehicleLocations = [
-    ['Phnom Penh', 'Phnom Penh'],
-    ['Siem Reap', 'Siem Reap'],
-    ['Sihanoukville', 'Sihanoukville'],
-    ['Battambang', 'Battambang'],
-    ['Kampot / Kep', 'Kampot / Kep'],
-    ['Other province', isFr ? 'Autre province' : 'Other province']
-  ];
+    'Banteay Meanchey',
+    'Battambang',
+    'Kampong Cham',
+    'Kampong Chhnang',
+    'Kampong Speu',
+    'Kampong Thom',
+    'Kampot',
+    'Kandal',
+    'Kep',
+    'Koh Kong',
+    'Kratie',
+    'Mondul Kiri',
+    'Otdar Meanchey',
+    'Pailin',
+    'Phnom Penh',
+    'Preah Sihanouk',
+    'Preah Vihear',
+    'Prey Veng',
+    'Pursat',
+    'Ratanak Kiri',
+    'Siem Reap',
+    'Stung Treng',
+    'Svay Rieng',
+    'Takeo'
+  ].map(function (p) { return [p, p]; });
   var coverageTypes = [
     ['All risks', isFr ? 'Tous risques' : 'All risks'],
     ['Third Party', isFr ? 'Responsabilité civile (tiers)' : 'Third Party'],
@@ -266,7 +289,8 @@
       status.textContent = '';
       status.className = 'form-status';
 
-      fetch(QUOTE_FORM_WEBHOOK_URL, {
+      var isVehicleRequest = !!(vehicleFields && !vehicleFields.hidden);
+      fetch(isVehicleRequest ? VEHICLE_QUOTE_WEBHOOK_URL : QUOTE_FORM_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
