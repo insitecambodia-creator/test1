@@ -6,8 +6,7 @@
 // holding the referrer. Workflow to import: project files
 // n8n/AGC-instant-health-quote-to-sheet.json.
 //
-// Sent urlencoded with mode "no-cors" (no CORS preflight); n8n parses it
-// into $json.body.
+// Sent urlencoded (no CORS preflight); n8n parses it into $json.body.
 export const INSTANT_QUOTE_WEBHOOK_URL =
   'https://n8n.srv873866.hstgr.cloud/webhook/agc-instant-health-quote';
 
@@ -52,24 +51,25 @@ export function buildInstantQuotePayload(form, lang) {
   };
 }
 
-// Fire and forget: the thank-you shows at once instead of waiting for n8n
-// to answer (it can take many seconds). sendBeacon queues the request in the
-// browser, which delivers it even if the visitor leaves the page; a
-// urlencoded body needs no CORS preflight. Older browsers fall back to a
-// keepalive fetch that is not awaited. With no-cors the response was opaque
-// anyway, so nothing is lost by not waiting: check n8n's Executions list.
+// How long the visitor waits on "Sending…" before the thank-you shows anyway.
+// n8n has been seen to take 45 s to answer.
+const MAX_WAIT_MS = 4000;
+
+// Resolves when n8n accepts the request; rejects when it is blocked, the
+// network fails, or n8n refuses it (e.g. 404 when the workflow is off).
+// A plain fetch rather than sendBeacon: some ad blockers drop beacons, and a
+// dropped beacon can't be detected. The response is readable because the
+// webhook node allows all origins; a urlencoded body needs no preflight.
+// keepalive lets the request finish if the visitor leaves the page.
 function send(payload) {
-  const body = new URLSearchParams(payload);
-  try {
-    if (navigator.sendBeacon && navigator.sendBeacon(INSTANT_QUOTE_WEBHOOK_URL, body)) return;
-  } catch (e) { /* fall through */ }
-  fetch(INSTANT_QUOTE_WEBHOOK_URL, {
+  return fetch(INSTANT_QUOTE_WEBHOOK_URL, {
     method: 'POST',
-    mode: 'no-cors',
     keepalive: true,
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: body,
-  }).catch(function () {});
+    body: new URLSearchParams(payload),
+  }).then(function (res) {
+    if (!res.ok) throw new Error('Request failed: ' + res.status);
+  });
 }
 
 function setStatus(el, text, kind) {
@@ -83,6 +83,25 @@ function wire(form) {
   const status = form.querySelector('.form-status');
   const button = form.querySelector('button[type="submit"]');
   const lang = form.dataset.lang === 'fr' ? 'fr' : 'en';
+  const buttonLabel = button.innerHTML;
+
+  function showThanks() {
+    if (!thanks.hidden) return;
+    form.hidden = true;
+    thanks.hidden = false;
+    thanks.focus();
+  }
+
+  // Also runs after the thank-you if a slow request fails in the end: the
+  // form comes back, still filled in, with the error.
+  function showError() {
+    thanks.hidden = true;
+    form.hidden = false;
+    button.disabled = false;
+    button.innerHTML = buttonLabel;
+    setStatus(status, form.dataset.msgError, 'error');
+    button.focus();
+  }
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
@@ -108,11 +127,6 @@ function wire(form) {
     button.textContent = form.dataset.msgSending;
     setStatus(status, '', '');
 
-    send(buildInstantQuotePayload(form, lang));
-    if (window.dataLayer) {
-      window.dataLayer.push({ event: 'instant_health_quote_submit', language: lang });
-    }
-
     const first = val(form, 'firstName');
     thanks.querySelector('.iq-thanks-title').textContent =
       form.dataset.thanksTitle.replace('{name}', first ? ', ' + first : '');
@@ -124,9 +138,21 @@ function wire(form) {
       if (v) params.set(k, v);
     });
     link.href = link.dataset.baseHref + (params.toString() ? '?' + params : '');
-    form.hidden = true;
-    thanks.hidden = false;
-    thanks.focus();
+
+    const timer = setTimeout(showThanks, MAX_WAIT_MS);
+    send(buildInstantQuotePayload(form, lang)).then(
+      function () {
+        clearTimeout(timer);
+        showThanks();
+        if (window.dataLayer) {
+          window.dataLayer.push({ event: 'instant_health_quote_submit', language: lang });
+        }
+      },
+      function () {
+        clearTimeout(timer);
+        showError();
+      }
+    );
   });
 }
 
