@@ -13,6 +13,10 @@ const FORMS = {
   '/api/forms/health-questionnaire': 'bbf6bb42-9b7e-4bed-b537-a66d77798666',
 };
 
+// One n8n workflow that emails a copy of every request to the backup inbox,
+// so a lead survives even if its own workflow is off or fails.
+const BACKUP_WEBHOOK = 'agc-form-backup';
+
 const MAX_BODY_BYTES = 100000;
 const TIMEOUT_MS = 25000;
 
@@ -42,7 +46,7 @@ async function forward(url, contentType, body) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
     const webhook = FORMS[pathname];
     if (!webhook) return env.ASSETS.fetch(request);
@@ -53,7 +57,16 @@ export default {
     if (body.byteLength > MAX_BODY_BYTES) return reply(413, false);
 
     const contentType = request.headers.get('Content-Type') || 'application/x-www-form-urlencoded';
-    const delivered = await forward((env.N8N_WEBHOOKS || N8N_WEBHOOKS) + webhook, contentType, body);
+    const base = env.N8N_WEBHOOKS || N8N_WEBHOOKS;
+    const delivered = await forward(base + webhook, contentType, body);
+
+    // Runs after the visitor has their answer, which it never affects.
+    const query = new URLSearchParams({
+      form: pathname.split('/').pop(),
+      delivered: delivered ? 'yes' : 'no',
+    });
+    ctx.waitUntil(forward(base + BACKUP_WEBHOOK + '?' + query, contentType, body));
+
     return delivered ? reply(200, true) : reply(502, false);
   },
 };
