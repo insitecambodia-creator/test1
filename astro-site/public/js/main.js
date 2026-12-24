@@ -136,7 +136,10 @@
   var vehicleFields = null;
   var quoteFormEl = document.getElementById('quote-form');
   var quoteMessage = quoteFormEl ? quoteFormEl.querySelector('#message') : null;
-  if (quoteFormEl && quoteMessage) {
+  // Only forms with type tabs get vehicle fields; dedicated forms (e.g. the
+  // Construction All Risks page) carry their own fields instead.
+  var hasQuoteTabs = document.querySelectorAll('.quote-tab').length > 0;
+  if (quoteFormEl && quoteMessage && hasQuoteTabs) {
     var thisYear = new Date().getFullYear();
     vehicleFields = document.createElement('div');
     vehicleFields.className = 'vehicle-fields';
@@ -242,6 +245,7 @@
 
     var submitBtn = form.querySelector('button[type="submit"]');
     var submitLabel = submitBtn ? submitBtn.innerHTML : '';
+    var successMessage = form.dataset.successMessage || 'Thanks! A broker will contact you within 24 hours.';
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -252,7 +256,7 @@
 
       // Bot caught the honeypot — pretend success, submit nothing.
       if (honeypot.value) {
-        status.textContent = 'Thanks! A broker will contact you within 24 hours.';
+        status.textContent = successMessage;
         status.className = 'form-status success';
         form.reset();
         return;
@@ -266,7 +270,7 @@
         email: form.email.value,
         phone: formatPhoneForSubmit(form.phone.value),
         message: form.message.value,
-        insuranceType: activeTab ? activeTab.textContent.trim() : '',
+        insuranceType: activeTab ? activeTab.textContent.trim() : (form.dataset.insuranceType || ''),
         pageUrl: window.location.href,
         language: document.documentElement.lang || 'en',
         submittedAt: new Date().toISOString()
@@ -281,6 +285,19 @@
         payload.vehicleModel = form.vehicleModel.value.trim();
         payload.vehicleYear = form.vehicleYear.value;
       }
+
+      // Page-specific extra fields: each enabled [data-payload] element is sent
+      // under that key (a checkbox only when ticked, and it wins over a field
+      // that shares its key, e.g. "Not yet determined" for the contract value).
+      form.querySelectorAll('[data-payload]').forEach(function (el) {
+        if (el.disabled) return;
+        var key = el.dataset.payload;
+        if (el.type === 'checkbox') {
+          if (el.checked) payload[key] = el.value;
+        } else if (!(key in payload) || !payload[key]) {
+          payload[key] = el.value.trim();
+        }
+      });
 
       if (submitBtn) {
         submitBtn.disabled = true;
@@ -315,7 +332,7 @@
             return;
           }
 
-          status.textContent = 'Thanks! A broker will contact you within 24 hours.';
+          status.textContent = successMessage;
           status.className = 'form-status success';
           form.reset();
         })

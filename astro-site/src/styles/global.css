@@ -1207,6 +1207,49 @@ h2 + h3 { margin-top: 18px; }
 .section-blue .peril-card { background: var(--white); border-color: transparent; }
 .plan-card-desc + .plan-card-desc { margin-top: 12px; }
 
+/* Construction All Risks page: coverage note, FAQ accordion, form checkbox */
+.car-note { font-size: 0.92rem; font-style: italic; }
+.car-faq-wrap { max-width: 860px; }
+.car-faq { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+.car-faq-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0 22px;
+}
+.car-faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 18px 28px 18px 0;
+  position: relative;
+  font-weight: 700;
+  color: var(--ink-700);
+}
+.car-faq-item summary::-webkit-details-marker { display: none; }
+.car-faq-item summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--blue-500);
+}
+.car-faq-item[open] summary::after { content: "\2212"; }
+.car-faq-item summary:focus-visible { outline: 2px solid var(--blue-500); outline-offset: 4px; border-radius: 4px; }
+.car-faq-item p { color: var(--gray-600); margin: 0 0 18px; line-height: 1.7; }
+#quote-form > .car-field { margin-bottom: 16px; }
+.form-field .car-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--gray-600);
+}
+.form-field .car-check input { width: auto; margin: 0; }
+.form-field input:disabled { opacity: 0.55; }
+
 /* ===================== Instant health quote ===================== */
 .instant-hero .quote-grid { align-items: center; }
 .instant-hero .breadcrumb { margin-bottom: 18px; }
