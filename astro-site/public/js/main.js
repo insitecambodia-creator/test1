@@ -1,10 +1,10 @@
 (function () {
-  // n8n Webhook URL for the quote form.
-  var QUOTE_FORM_WEBHOOK_URL = 'https://n8n.srv873866.hstgr.cloud/webhook/quote-request';
+  // Forms post to this site, and worker/index.js passes them on to n8n.
+  var QUOTE_FORM_WEBHOOK_URL = '/api/forms/quote';
   // Vehicle-tab requests go to their own workflow, which adds a row to the
-  // "Auto insurance" tab of the "Health Insurance Web Requests" sheet. The
-  // existing "AGC Vehicle Insurance" workflow picks the row up from there.
-  var VEHICLE_QUOTE_WEBHOOK_URL = 'https://n8n.srv873866.hstgr.cloud/webhook/agc-vehicle-quote';
+  // "Auto insurance" tab of the "Health Insurance Web Requests" sheet and
+  // alerts the team.
+  var VEHICLE_QUOTE_WEBHOOK_URL = '/api/forms/vehicle';
 
   // Footer year
   var yearEl = document.getElementById('year');
@@ -340,14 +340,13 @@
       // after that point still replaces the thanks with the error.
       var timer = setTimeout(function () { if (!settled) showThanks(); }, 4000);
 
-      // Sent urlencoded: no CORS preflight, so one round trip instead of two.
-      // n8n parses it into the same $json.body keys as JSON. keepalive lets it
-      // finish when the health tab moves on to the questionnaire.
+      // keepalive lets the request finish when the health tab moves on to the
+      // questionnaire.
       fetch(isVehicleRequest ? VEHICLE_QUOTE_WEBHOOK_URL : QUOTE_FORM_WEBHOOK_URL, {
         method: 'POST',
         keepalive: true,
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(payload)
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
       })
         .then(function (res) {
           if (!res.ok) throw new Error('Request failed: ' + res.status);
