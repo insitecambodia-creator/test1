@@ -74,7 +74,7 @@ const en: Record<string, ThankYouVariant> = {
     steps: enCompare,
   },
   claim: {
-    lead: 'We have your message. Our team will contact you to handle your claim. If it is an emergency, call us now on +855 23 998 018.',
+    lead: 'We have your message. Our team will contact you to handle your claim. If it is an emergency, call us now on +855\u00a023\u00a0998\u00a0018.',
     steps: [
       ['We contact you', 'A broker goes through what happened and tells you which documents are needed.'],
       ['We handle the file', 'We send your claim to the insurer and follow it up for you.'],
@@ -147,7 +147,7 @@ const fr: Record<string, ThankYouVariant> = {
     steps: frCompare,
   },
   claim: {
-    lead: 'Votre message est bien reçu. Notre équipe vous contactera pour traiter votre sinistre. En cas d’urgence, appelez-nous maintenant au +855 23 998 018.',
+    lead: 'Votre message est bien reçu. Notre équipe vous contactera pour traiter votre sinistre. En cas d’urgence, appelez-nous maintenant au +855\u00a023\u00a0998\u00a0018.',
     steps: [
       ['Nous vous contactons', 'Un courtier fait le point avec vous et vous indique les documents nécessaires.'],
       ['Nous traitons le dossier', 'Nous transmettons votre demande à l’assureur et la suivons pour vous.'],
