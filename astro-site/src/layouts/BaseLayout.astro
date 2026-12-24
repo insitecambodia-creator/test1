@@ -28,9 +28,9 @@ interface Props {
 
 const { lang, title, description, altHref, ogImage, quoteHref, noindex = false, hreflang = true, ogType = 'website' } = Astro.props;
 
-// The workers.dev preview must never be indexed. Once `site` in
-// astro.config.mjs points at the real domain, indexing turns on
-// automatically for every page that doesn't opt out with `noindex`.
+// Safety net: a build whose `site` is a workers.dev address is never
+// indexed. Live builds use the real domain, and public/_headers keeps
+// the workers.dev copies out of search results.
 const isStaging = !Astro.site || Astro.site.hostname.endsWith('.workers.dev');
 const robots = isStaging || noindex ? 'noindex, nofollow' : 'index, follow';
 
@@ -40,7 +40,10 @@ const resolvedAltHref = altHref ?? getAltLangHref(canonicalPath, lang);
 const altLangUrl = new URL(resolvedAltHref, Astro.site).toString();
 const enUrl = lang === 'en' ? canonicalUrl : altLangUrl;
 const frUrl = lang === 'fr' ? canonicalUrl : altLangUrl;
-const defaultOgImage = 'https://www.agcambodia.com/wp-content/uploads/2024/03/agcontact-page-tn.jpg';
+// Social networks and search engines need an absolute image address.
+const shareImage = new URL(ogImage ?? '/assets/og/default.jpg', Astro.site).toString();
+// Same Google Tag Manager container as the WordPress site.
+const gtmId = 'GTM-PZZB3KX';
 ---
 
 <!doctype html>
@@ -73,14 +76,14 @@ const defaultOgImage = 'https://www.agcambodia.com/wp-content/uploads/2024/03/ag
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="AG Insurance Broker" />
-    <meta property="og:image" content={ogImage ?? defaultOgImage} />
+    <meta property="og:image" content={shareImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage ?? defaultOgImage} />
+    <meta name="twitter:image" content={shareImage} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -114,7 +117,7 @@ const defaultOgImage = 'https://www.agcambodia.com/wp-content/uploads/2024/03/ag
           alternateName: ['AG Cambodia', 'AG Insurance Broker'],
           url: 'https://www.agcambodia.com',
           logo: new URL('/assets/logo-color.png', Astro.site).toString(),
-          image: ogImage ?? defaultOgImage,
+          image: shareImage,
           foundingDate: '2006',
           areaServed: { '@type': 'Country', name: 'Cambodia' },
           knowsLanguage: ['en', 'fr'],
@@ -167,6 +170,20 @@ const defaultOgImage = 'https://www.agcambodia.com/wp-content/uploads/2024/03/ag
         }]),
       ],
     })} />
+    {/* Google Tag Manager, on the real domain only so previews don't count as
+        visits. Left off noindex pages: /quote/ has the visitor's name in its URL. */}
+    {!noindex && (
+      <script is:inline define:vars={{ gtmId }}>
+        if (/(^|\.)agcambodia\.com$/.test(location.hostname)) {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+          var gtm = document.createElement('script');
+          gtm.async = true;
+          gtm.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
+          document.head.appendChild(gtm);
+        }
+      </script>
+    )}
     <slot name="head" />
   </head>
   <body>
