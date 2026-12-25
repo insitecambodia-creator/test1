@@ -232,7 +232,6 @@
   // src/data/thank-you.ts): the chosen tab decides, and "Other" or a dedicated
   // form without tabs goes by the page it was sent from.
   var ORIGIN_BY_PAGE = [
-    ['/how-to-fill-an-insurance-claim', 'claim'],
     ['/construction-all-risks', 'construction'],
     ['/marine-and-cargo-insurance', 'marine'],
     ['/public-liability', 'liability'],
