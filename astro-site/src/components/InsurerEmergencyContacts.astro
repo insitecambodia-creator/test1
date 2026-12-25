@@ -35,9 +35,10 @@ const t = lang === 'fr'
     };
 
 const insurers = [
-  { name: 'ACS', note: t.center, phone: '+66 2569 0225', emailLabel: t.email, email: 'acs@euro-center.com' },
+  { name: 'ACS', logo: { file: 'acs', width: 135, height: 46 }, note: t.center, phone: '+66 2569 0225', emailLabel: t.email, email: 'acs@euro-center.com' },
   {
-    name: 'APRIL International', note: t.inpatient, phoneLabel: t.asia, phone: '+66 2022 9180',
+    name: 'APRIL International', logo: { file: 'april-international', width: 157, height: 54 },
+    note: t.inpatient, phoneLabel: t.asia, phone: '+66 2022 9180',
     emailLabel: t.info, email: 'info.expat@april-international.com',
     regions: [
       [t.us, '+1 866 299 2900'],
@@ -45,7 +46,7 @@ const insurers = [
       [t.emea, '+33 1 73 02 93 99'],
     ],
   },
-  { name: 'GlobalHealth', note: t.medical, phone: '+65 3125 1913', emailLabel: t.claims, email: 'asia-pacific@globalhealth.insurance' },
+  { name: 'GlobalHealth', logo: { file: 'globalhealth', width: 194, height: 26 }, note: t.medical, phone: '+65 3125 1913', emailLabel: t.claims, email: 'asia-pacific@globalhealth.insurance' },
 ];
 const tel = (n: string) => 'tel:' + n.replace(/ /g, '');
 ---
@@ -56,7 +57,7 @@ const tel = (n: string) => 'tel:' + n.replace(/ /g, '');
   <div class="cov-grid">
     {insurers.map((i) => (
       <article class="cov-card">
-        <h4>{i.name}</h4>
+        <h4><img src={`/assets/insurers/${i.logo.file}.webp`} alt={i.name} width={i.logo.width} height={i.logo.height} /></h4>
         <p class="note">{i.note}</p>
         <a class="phone" href={tel(i.phone)}>{i.phone}</a>
         {i.phoneLabel && <span class="label">{i.phoneLabel}</span>}
@@ -82,7 +83,8 @@ const tel = (n: string) => 'tel:' + n.replace(/ /g, '');
   .insurer-lines-title { font-size: 1.3rem; }
   .insurer-lines-lead { color: var(--gray-600); margin-top: 8px; }
   .insurer-lines .cov-grid { margin-top: 24px; }
-  h4 { font-size: 1.1rem; margin: 0 0 4px; }
+  h4 { display: flex; align-items: center; height: 54px; margin: 0 0 14px; }
+  h4 img { display: block; }
   .insurer-lines .note { margin: 0 0 12px; }
   a { color: var(--blue-700); }
   a:hover { text-decoration: underline; }
