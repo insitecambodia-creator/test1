@@ -17,6 +17,13 @@ const FORMS = {
 // so a lead survives even if its own workflow is off or fails.
 const BACKUP_WEBHOOK = 'agc-form-backup';
 
+// The health chat: saves the lead like the instant quote form does (same
+// workflow: sheet, Telegram, email), and returns the prices to show on screen.
+const HEALTH_CHAT = '/api/health-chat';
+const LEAD_WEBHOOK = FORMS['/api/forms/instant-health-quote'];
+const PRICE_WEBHOOK = 'agc-health-chat-price';
+const PRICE_TIMEOUT_MS = 10000;
+
 const MAX_BODY_BYTES = 100000;
 const TIMEOUT_MS = 25000;
 
@@ -45,11 +52,41 @@ async function forward(url, contentType, body) {
   }
 }
 
+// Prices for one age, or null when there are none (age outside 18 to 64) or
+// n8n doesn't answer in time. The visitor then still gets them by email.
+async function fetchPrices(base, age) {
+  try {
+    const res = await fetch(base + PRICE_WEBHOOK, {
+      method: 'POST',
+      body: new URLSearchParams({ age }),
+      signal: AbortSignal.timeout(PRICE_TIMEOUT_MS),
+    });
+    const data = res.ok ? await res.json() : null;
+    return data && data.ok ? data.prices : null;
+  } catch (err) {
+    console.error('health chat prices failed', err.name);
+    return null;
+  }
+}
+
+async function healthChat(base, contentType, body, backUp) {
+  const lead = new URLSearchParams(new TextDecoder().decode(body));
+  if (!lead.get('email') || !lead.get('phone') || !lead.get('dob')) return reply(400, false);
+  const [delivered, prices] = await Promise.all([
+    forward(base + LEAD_WEBHOOK, contentType, body),
+    fetchPrices(base, lead.get('age') || ''),
+  ]);
+  backUp(delivered);
+  // No prices without a saved lead: the chat asks the visitor to try again.
+  if (!delivered) return reply(502, false);
+  return Response.json({ ok: true, prices }, { headers: { 'Cache-Control': 'no-store' } });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
     const webhook = FORMS[pathname];
-    if (!webhook) return env.ASSETS.fetch(request);
+    if (!webhook && pathname !== HEALTH_CHAT) return env.ASSETS.fetch(request);
     if (request.method !== 'POST') return reply(405, false);
 
     const body = await request.arrayBuffer();
@@ -58,15 +95,19 @@ export default {
 
     const contentType = request.headers.get('Content-Type') || 'application/x-www-form-urlencoded';
     const base = env.N8N_WEBHOOKS || N8N_WEBHOOKS;
-    const delivered = await forward(base + webhook, contentType, body);
 
     // Runs after the visitor has their answer, which it never affects.
-    const query = new URLSearchParams({
-      form: pathname.split('/').pop(),
-      delivered: delivered ? 'yes' : 'no',
-    });
-    ctx.waitUntil(forward(base + BACKUP_WEBHOOK + '?' + query, contentType, body));
+    const backUp = (delivered) => {
+      const query = new URLSearchParams({
+        form: pathname.split('/').pop(),
+        delivered: delivered ? 'yes' : 'no',
+      });
+      ctx.waitUntil(forward(base + BACKUP_WEBHOOK + '?' + query, contentType, body));
+    };
 
+    if (pathname === HEALTH_CHAT) return healthChat(base, contentType, body, backUp);
+    const delivered = await forward(base + webhook, contentType, body);
+    backUp(delivered);
     return delivered ? reply(200, true) : reply(502, false);
   },
 };

@@ -1288,3 +1288,22 @@ h2 + h3 { margin-top: 18px; }
 .btn-icon-bolt { color: var(--gold-500); fill: rgba(217,165,33,0.18); flex-shrink: 0; }
 .btn-icon-bolt path { fill: inherit; }
 .btn-outline-light:hover .btn-icon-bolt { fill: var(--gold-500); }
+
+/* ===================== Thank-you page ===================== */
+/* The picture stands on the bottom edge of the header. */
+.ty-hero { padding-bottom: 0; }
+.ty-hero-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+.ty-hero-text { flex: 1; min-width: 0; align-self: center; padding-bottom: 56px; }
+.ty-hero .ty-avatar { flex: none; width: 290px; height: auto; margin: -20px 7% 0 0; }
+@media (max-width: 760px) {
+  .ty-hero { padding-top: 40px; }
+  .ty-hero-row { gap: 12px; }
+  .ty-hero-text { padding-bottom: 40px; }
+  .ty-hero h1 { font-size: clamp(1.4rem, 7vw, 1.75rem); overflow-wrap: anywhere; }
+  .ty-hero .ty-avatar { width: 40%; max-width: 200px; margin: 0 -10px 0 0; }
+}
+.ty-hero .ty-check { color: #6fd19b; margin-bottom: 20px; }
+.ty-steps { list-style: none; margin-top: 36px; }
+.ty-steps h3 { margin-bottom: 6px; }
+/* Nothing to read after the next steps: no blog posts in this page's footer. */
+main:has(#thank-you) ~ footer .footer-posts { display: none; }

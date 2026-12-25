@@ -228,6 +228,26 @@
     return digits ? '+' + groups.join(' ') : '';
   }
 
+  // Which version of the thank-you page fits a request (see
+  // src/data/thank-you.ts): the chosen tab decides, and "Other" or a dedicated
+  // form without tabs goes by the page it was sent from.
+  var ORIGIN_BY_PAGE = [
+    ['/how-to-fill-an-insurance-claim', 'claim'],
+    ['/construction-all-risks', 'construction'],
+    ['/marine-and-cargo-insurance', 'marine'],
+    ['/public-liability', 'liability'],
+    ['/professional-indemnity', 'professional'],
+    ['/travel-insurance', 'travel']
+  ];
+  function requestOrigin(tabIndex) {
+    var path = window.location.pathname;
+    if (tabIndex === VEHICLE_TAB_INDEX) return path.indexOf('/corporate-fleet') > -1 ? 'fleet' : 'vehicle';
+    if (tabIndex === 2) return 'property';
+    if (tabIndex === -1 && path.indexOf('/property-insurance') > -1) return 'property';
+    var match = ORIGIN_BY_PAGE.filter(function (o) { return path.indexOf(o[0]) > -1; })[0];
+    return match ? match[1] : 'general';
+  }
+
   // Quote form submit — posts to an n8n Webhook
   var form = document.getElementById('quote-form');
   var status = document.getElementById('form-status');
@@ -310,6 +330,9 @@
       var isHealthRequest = activeTab === tabs[0];
       var settled = false;
       var thanked = false;
+      // Read now: the form may be changed or reset before the answer is in.
+      var origin = requestOrigin(Array.prototype.indexOf.call(tabs, activeTab));
+      var details = { firstName: payload.firstName.trim() };
 
       // Health Insurance is always the first tab (language-independent,
       // labels differ between EN/FR, position doesn't). For that lead,
@@ -352,7 +375,11 @@
           if (!res.ok) throw new Error('Request failed: ' + res.status);
           settled = true;
           showThanks();
-          if (!isHealthRequest) form.reset();
+          if (isHealthRequest) return;
+          form.reset();
+          // Only a delivered request reaches the thank-you page, so a visit
+          // there is a real lead. Until then the thanks shows in the card.
+          if (window.agcThankYou) window.agcThankYou(origin, details);
         })
         .catch(function () {
           settled = true;
