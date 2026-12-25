@@ -13,6 +13,10 @@ const FORMS = {
   '/api/forms/health-questionnaire': 'bbf6bb42-9b7e-4bed-b537-a66d77798666',
 };
 
+// One n8n workflow that emails a copy of every request to the backup inbox,
+// so a lead survives even if its own workflow is off or fails.
+const BACKUP_WEBHOOK = 'agc-form-backup';
+
 // The health chat: saves the lead like the instant quote form does (same
 // workflow: sheet, Telegram, email), and returns the prices to show on screen.
 const HEALTH_CHAT = '/api/health-chat';
@@ -65,20 +69,21 @@ async function fetchPrices(base, age) {
   }
 }
 
-async function healthChat(base, contentType, body) {
+async function healthChat(base, contentType, body, backUp) {
   const lead = new URLSearchParams(new TextDecoder().decode(body));
   if (!lead.get('email') || !lead.get('phone') || !lead.get('dob')) return reply(400, false);
   const [delivered, prices] = await Promise.all([
     forward(base + LEAD_WEBHOOK, contentType, body),
     fetchPrices(base, lead.get('age') || ''),
   ]);
+  backUp(delivered);
   // No prices without a saved lead: the chat asks the visitor to try again.
   if (!delivered) return reply(502, false);
   return Response.json({ ok: true, prices }, { headers: { 'Cache-Control': 'no-store' } });
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
     const webhook = FORMS[pathname];
     if (!webhook && pathname !== HEALTH_CHAT) return env.ASSETS.fetch(request);
@@ -90,8 +95,19 @@ export default {
 
     const contentType = request.headers.get('Content-Type') || 'application/x-www-form-urlencoded';
     const base = env.N8N_WEBHOOKS || N8N_WEBHOOKS;
-    if (pathname === HEALTH_CHAT) return healthChat(base, contentType, body);
+
+    // Runs after the visitor has their answer, which it never affects.
+    const backUp = (delivered) => {
+      const query = new URLSearchParams({
+        form: pathname.split('/').pop(),
+        delivered: delivered ? 'yes' : 'no',
+      });
+      ctx.waitUntil(forward(base + BACKUP_WEBHOOK + '?' + query, contentType, body));
+    };
+
+    if (pathname === HEALTH_CHAT) return healthChat(base, contentType, body, backUp);
     const delivered = await forward(base + webhook, contentType, body);
+    backUp(delivered);
     return delivered ? reply(200, true) : reply(502, false);
   },
 };
