@@ -53,38 +53,70 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
     </div>
   </section>
 
-  <!-- Optional modules -->
+  <!-- Plan options -->
   <section class="section section-cream">
     <div class="container">
-      <p class="eyebrow">Additional module options</p>
+      <p class="eyebrow">Plan options</p>
       <h2>Build the plan around you</h2>
-      <ul class="check-list">
-        <li><strong>Outpatient Care:</strong> GP and specialist consultations, testing and diagnostics</li>
-        <li><strong>Vision &amp; Dental:</strong> included only with outpatient; coverage tiers vary by plan</li>
-        <li><strong>Maternity:</strong> optional with outpatient; coverage up to 3,000 USD (Essential), 6,000 USD (Comfort), 12,000 USD (Premium)</li>
-      </ul>
 
-      <h3>Coverage Zones &amp; Travel</h3>
-      <p>Select a Cover Zone based on your primary country of residence:</p>
-      <ul class="check-list">
-        <li><strong>Zone 1:</strong> Cambodia + most of the world (excl. US, Japan, etc.)</li>
-        <li><strong>Zone 2 &amp; 3:</strong> broader geographical scope, see brochure</li>
-      </ul>
-      <p>Temporary travel (&lt;90 days) outside your zone is permitted for accident/medical emergencies.</p>
+      <div class="plan-group">
+        <h3>Additional modules</h3>
+        <div class="plan-modules">
+          <article class="plan-module">
+            <h4>Outpatient Care</h4>
+            <p>GP and specialist consultations, testing and diagnostics.</p>
+          </article>
+          <article class="plan-module">
+            <h4>Vision &amp; Dental</h4>
+            <p>Coverage tiers vary by plan.</p>
+            <p class="plan-condition">Only with outpatient</p>
+          </article>
+          <article class="plan-module">
+            <h4>Maternity</h4>
+            <div>
+              <p>Optional, with coverage up to:</p>
+              <dl class="plan-tiers">
+                <div><dt>Essential</dt><dd>3,000 USD</dd></div>
+                <div><dt>Comfort</dt><dd>6,000 USD</dd></div>
+                <div><dt>Premium</dt><dd>12,000 USD</dd></div>
+              </dl>
+            </div>
+            <p class="plan-condition">Only with outpatient</p>
+          </article>
+        </div>
+      </div>
 
-      <h3>Deductibles &amp; Premium Adjustments</h3>
-      <p>Choose an annual deductible that fits your needs:</p>
-      <ul class="check-list">
-        <li>Options typically: 500 USD, 1,000 USD, 2,500 USD, 5,000 USD</li>
-        <li>Choosing a higher deductible lowers the premium</li>
-      </ul>
+      <div class="plan-choices">
+        <div class="plan-group">
+          <h3>Coverage Zones &amp; Travel</h3>
+          <p>Select a Cover Zone based on your primary country of residence.</p>
+          <dl class="plan-rows">
+            <div><dt>Zone 1</dt><dd>Cambodia + most of the world (excl. US, Japan, etc.)</dd></div>
+            <div><dt>Zone 2 &amp; 3</dt><dd>Broader geographical scope, see brochure</dd></div>
+          </dl>
+          <p class="plan-note">Temporary travel (&lt;90 days) outside your zone is permitted for accident/medical emergencies.</p>
+        </div>
+        <div class="plan-group">
+          <h3>Deductibles &amp; Premium Adjustments</h3>
+          <p>Choose an annual deductible that fits your needs. Typical options:</p>
+          <ul class="plan-amounts">
+            <li>500 USD</li>
+            <li>1,000 USD</li>
+            <li>2,500 USD</li>
+            <li>5,000 USD</li>
+          </ul>
+          <p class="plan-note">Choosing a higher deductible lowers the premium.</p>
+        </div>
+      </div>
 
-      <h3>Digital Advantage &amp; Service</h3>
-      <ul class="check-list">
-        <li>100% paperless enrolment and reimbursement via the EasyClaim app</li>
-        <li>24/7 teleconsultation and multilingual support via chat or app</li>
-        <li>No hospital upfront billing (with prior approval)</li>
-      </ul>
+      <div class="plan-group">
+        <h3>Digital Advantage &amp; Service</h3>
+        <ul class="check-list plan-service">
+          <li>100% paperless enrolment and reimbursement via the EasyClaim app</li>
+          <li>24/7 teleconsultation and multilingual support via chat or app</li>
+          <li>No hospital upfront billing (with prior approval)</li>
+        </ul>
+      </div>
     </div>
   </section>
 
