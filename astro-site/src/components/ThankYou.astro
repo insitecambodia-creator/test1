@@ -17,7 +17,7 @@ const t = fr
       title: 'Merci | AG Cambodia',
       description: 'Votre demande est bien reçue. L’équipe d’AG Cambodia vous contactera.',
       eyebrow: 'Demande envoyée',
-      thanks: 'Merci !', thanksName: 'Merci, {name} !',
+      thanks: 'Merci\u00a0!', thanksName: 'Merci, {name}\u00a0!',
       next: 'Et maintenant ?',
     }
   : {
@@ -34,11 +34,17 @@ const t = fr
     {variants.map(([origin, v]) => (
       <div data-origin={origin} hidden={origin !== 'general'}>
         <section class="page-hero ty-hero">
-          <div class="container">
-            <svg class="ty-check" width="56" height="56" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.4"></circle><path d="m7 12.5 3.2 3.2L17 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-            <p class="eyebrow eyebrow-light">{t.eyebrow}</p>
-            <h1 class="ty-title">{t.thanks}</h1>
-            <p class="hero-lead">{v.lead}</p>
+          <div class="container ty-hero-row">
+            <div class="ty-hero-text">
+              <svg class="ty-check" width="56" height="56" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.4"></circle><path d="m7 12.5 3.2 3.2L17 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <p class="eyebrow eyebrow-light">{t.eyebrow}</p>
+              <h1 class="ty-title">{t.thanks}</h1>
+              <p class="hero-lead">{v.lead}</p>
+            </div>
+            {/* Not on claims: a smile is out of place after an accident. */}
+            {origin !== 'claim' && (
+              <img class="ty-avatar" src="/assets/thank-you-avatar.webp" alt="" width="640" height="799" />
+            )}
           </div>
         </section>
 
