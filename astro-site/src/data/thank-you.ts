@@ -73,14 +73,6 @@ const en: Record<string, ThankYouVariant> = {
     lead: 'We have your request. At this age, plans are priced individually, so a broker will prepare your quote with you.',
     steps: enCompare,
   },
-  claim: {
-    lead: 'We have your message. Our team will contact you to handle your claim. If it is an emergency, call us now on +855\u00a023\u00a0998\u00a0018.',
-    steps: [
-      ['We contact you', 'A broker goes through what happened and tells you which documents are needed.'],
-      ['We handle the file', 'We send your claim to the insurer and follow it up for you.'],
-      ['We follow up to the end', 'We stay in contact with the insurer until your refund.'],
-    ],
-  },
 };
 
 const frCompare: [string, string][] = [
@@ -145,14 +137,6 @@ const fr: Record<string, ThankYouVariant> = {
   'instant-health-review': {
     lead: 'Votre demande est bien reçue. À cet âge, les tarifs sont établis au cas par cas : un courtier préparera votre devis avec vous.',
     steps: frCompare,
-  },
-  claim: {
-    lead: 'Votre message est bien reçu. Notre équipe vous contactera pour traiter votre sinistre. En cas d’urgence, appelez-nous maintenant au +855\u00a023\u00a0998\u00a0018.',
-    steps: [
-      ['Nous vous contactons', 'Un courtier fait le point avec vous et vous indique les documents nécessaires.'],
-      ['Nous traitons le dossier', 'Nous transmettons votre demande à l’assureur et la suivons pour vous.'],
-      ['Nous suivons jusqu’au bout', 'Nous restons en contact avec l’assureur jusqu’à votre remboursement.'],
-    ],
   },
 };
 
