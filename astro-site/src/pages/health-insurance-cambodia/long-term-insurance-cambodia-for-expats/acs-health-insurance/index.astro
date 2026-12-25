@@ -65,52 +65,78 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
       <p class="eyebrow">Optional modules</p>
       <h2>Build the plan around you</h2>
 
-      <h3>Routine Medical Care (Outpatient)</h3>
-      <p>Covers everyday healthcare needs like:</p>
-      <ul class="check-list">
-        <li>General practitioner and specialist visits</li>
-        <li>Laboratory tests, scans, and MRIs</li>
-        <li>Prescription medication and vaccines</li>
-        <li>Physiotherapy and alternative medicine (e.g., acupuncture)</li>
-        <li>Cancer screening and general health checkups</li>
-        <li>Self-medication and smoking cessation (Level 2+)</li>
-      </ul>
-      <p>Levels available: Level 1 (basic outpatient care), Level 2 (extended coverage), Level 3 (comprehensive, Platinum-only).</p>
-
-      <h3>Dental &amp; Optical</h3>
-      <p>Available only if you subscribe to outpatient care.</p>
-      <ul class="check-list">
-        <li>Dental cleanings, fillings, extractions, root canals</li>
-        <li>Dental prosthetics (inlays, crowns, implants)</li>
-        <li>Orthodontics (children under 16)</li>
-        <li>Prescription glasses and contact lenses</li>
-        <li>Laser vision correction</li>
-      </ul>
-      <p>Two levels: Level 1 up to $2,000/year, Level 2 up to $4,000/year.</p>
-
-      <h3>Maternity</h3>
-      <p>Requires outpatient module. 12-month waiting period.</p>
-      <ul class="check-list">
-        <li>Pre- and post-natal consultations</li>
-        <li>Hospital delivery and private room</li>
-        <li>Caesarean section (if medically required)</li>
-        <li>Childbirth preparation</li>
-        <li>Newborn screening and care</li>
-        <li>Medically Assisted Reproduction (Level 2 only, 18-month wait)</li>
-      </ul>
-      <p>Two levels: Level 1 up to $6,000/pregnancy, Level 2 up to $12,000/pregnancy.</p>
-
-      <h3>Assistance Plus</h3>
-      <p>Extra support benefits for real-life emergencies:</p>
-      <ul class="check-list">
-        <li>Hotel costs post-Medevac ($80/night, up to 10 nights)</li>
-        <li>Childcare during hospitalization</li>
-        <li>Early return tickets in case of family emergency</li>
-        <li>Repatriation of family members</li>
-        <li>Legal support and psychological assistance</li>
-        <li>Funeral expenses and body transport</li>
-        <li>Search and rescue costs</li>
-      </ul>
+      <div class="plan-modules plan-modules-detailed">
+        <article class="plan-module">
+          <h3>Routine Medical Care (Outpatient)</h3>
+          <div>
+            <p>Covers everyday healthcare needs like:</p>
+            <ul class="check-list">
+              <li>General practitioner and specialist visits</li>
+              <li>Laboratory tests, scans, and MRIs</li>
+              <li>Prescription medication and vaccines</li>
+              <li>Physiotherapy and alternative medicine (e.g., acupuncture)</li>
+              <li>Cancer screening and general health checkups</li>
+              <li>Self-medication and smoking cessation (Level 2+)</li>
+            </ul>
+            <dl class="plan-tiers plan-tiers-text">
+              <div><dt>Level 1</dt><dd>Basic outpatient care</dd></div>
+              <div><dt>Level 2</dt><dd>Extended coverage</dd></div>
+              <div><dt>Level 3</dt><dd>Comprehensive, Platinum-only</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="plan-module">
+          <h3>Dental &amp; Optical</h3>
+          <div>
+            <ul class="check-list">
+              <li>Dental cleanings, fillings, extractions, root canals</li>
+              <li>Dental prosthetics (inlays, crowns, implants)</li>
+              <li>Orthodontics (children under 16)</li>
+              <li>Prescription glasses and contact lenses</li>
+              <li>Laser vision correction</li>
+            </ul>
+            <dl class="plan-tiers plan-tiers-text">
+              <div><dt>Level 1</dt><dd>Up to $2,000/year</dd></div>
+              <div><dt>Level 2</dt><dd>Up to $4,000/year</dd></div>
+            </dl>
+          </div>
+          <p class="plan-condition">Only with outpatient</p>
+        </article>
+        <article class="plan-module">
+          <h3>Maternity</h3>
+          <div>
+            <p>12-month waiting period.</p>
+            <ul class="check-list">
+              <li>Pre- and post-natal consultations</li>
+              <li>Hospital delivery and private room</li>
+              <li>Caesarean section (if medically required)</li>
+              <li>Childbirth preparation</li>
+              <li>Newborn screening and care</li>
+              <li>Medically Assisted Reproduction (Level 2 only, 18-month wait)</li>
+            </ul>
+            <dl class="plan-tiers plan-tiers-text">
+              <div><dt>Level 1</dt><dd>Up to $6,000/pregnancy</dd></div>
+              <div><dt>Level 2</dt><dd>Up to $12,000/pregnancy</dd></div>
+            </dl>
+          </div>
+          <p class="plan-condition">Only with outpatient</p>
+        </article>
+        <article class="plan-module">
+          <h3>Assistance Plus</h3>
+          <div>
+            <p>Extra support benefits for real-life emergencies:</p>
+            <ul class="check-list">
+              <li>Hotel costs post-Medevac ($80/night, up to 10 nights)</li>
+              <li>Childcare during hospitalization</li>
+              <li>Early return tickets in case of family emergency</li>
+              <li>Repatriation of family members</li>
+              <li>Legal support and psychological assistance</li>
+              <li>Funeral expenses and body transport</li>
+              <li>Search and rescue costs</li>
+            </ul>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 

@@ -1308,7 +1308,7 @@ h2 + h3 { margin-top: 18px; }
 /* Nothing to read after the next steps: no blog posts in this page's footer. */
 main:has(#thank-you) ~ footer .footer-posts { display: none; }
 
-/* ===================== Plan options (APRIL) ===================== */
+/* ===================== Plan options (APRIL, ACS, LUMA) ===================== */
 .plan-group { margin-top: 48px; }
 .plan-group h3 { font-size: 1.3rem; margin-bottom: 0; }
 .plan-group h3 + p { margin-top: 8px; color: var(--gray-600); }
@@ -1326,12 +1326,17 @@ main:has(#thank-you) ~ footer .footer-posts { display: none; }
   padding: 24px 0;
 }
 .plan-module + .plan-module { border-top: 1px solid var(--border); }
-.plan-module h4 { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; line-height: 1.4; }
+.plan-module h3, .plan-module h4 { margin-bottom: 0; font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; line-height: 1.4; }
 .plan-module p { color: var(--gray-600); }
 .plan-module .plan-condition { font-size: 0.86rem; font-weight: 600; line-height: 1.75; color: var(--blue-700); }
 .plan-tiers { display: flex; flex-wrap: wrap; gap: 12px 48px; margin-top: 14px; }
 .plan-tiers dt { font-size: 0.86rem; color: var(--gray-600); }
 .plan-tiers dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.plan-modules-detailed { margin-top: 36px; }
+.plan-modules-detailed .plan-module { padding: 32px 0; }
+.plan-module .check-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; margin-top: 0; }
+.plan-module p + .check-list { margin-top: 14px; }
+.plan-module .check-list + .plan-tiers { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
 .plan-rows { margin-top: 14px; }
 .plan-rows > div {
   display: flex;
@@ -1341,6 +1346,7 @@ main:has(#thank-you) ~ footer .footer-posts { display: none; }
 }
 .plan-rows dt { flex: 0 0 104px; font-weight: 600; }
 .plan-rows dd { color: var(--gray-600); }
+.plan-rows-wide dt { flex-basis: 160px; }
 .plan-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin-top: 8px; }
 .plan-amounts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; margin-top: 14px; }
 .plan-amounts li {
@@ -1351,16 +1357,24 @@ main:has(#thank-you) ~ footer .footer-posts { display: none; }
 }
 .plan-note { padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.92rem; color: var(--gray-600); }
 .plan-service { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 24px; margin-top: 20px; }
+.plan-service-2 { grid-template-columns: 1fr 1fr; }
 
 @media (max-width: 980px) {
   .plan-choices, .plan-service { grid-template-columns: 1fr; }
   .plan-module { grid-template-columns: 180px 1fr; }
   .plan-module .plan-condition { grid-column: 2; }
+  /* Long module details: say what it requires before the list, not after it */
+  .plan-modules-detailed .plan-module > div { order: 1; grid-column: 2; }
 }
 @media (max-width: 760px) {
   .plan-modules { padding: 0 20px; }
   .plan-module { grid-template-columns: 1fr; }
   .plan-module .plan-condition { grid-column: 1; margin-top: 4px; }
+  .plan-modules-detailed .plan-module > div { grid-column: 1; margin-top: 6px; }
+  .plan-modules-detailed .plan-module .plan-condition { margin-top: 0; }
   .plan-tiers { justify-content: space-between; gap: 10px; }
   .plan-tiers dd { font-size: 0.88rem; }
+  .plan-tiers-text { flex-direction: column; }
+  .plan-module .check-list { grid-template-columns: 1fr; }
+  .plan-rows-wide dt { flex-basis: 120px; }
 }
