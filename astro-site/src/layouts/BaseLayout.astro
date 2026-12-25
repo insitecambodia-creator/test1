@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import HealthChat from '../components/HealthChat.astro';
 import type { Lang } from '../i18n/ui';
 import { getAltLangHref } from '../i18n/utils';
 import '../styles/global.css';
@@ -25,11 +26,13 @@ interface Props {
   /** Load Google Tag Manager. Off by default on noindex pages; the thank-you
    * page turns it on so conversions can be measured. */
   gtm?: boolean;
+  /** Show the instant health quote chat (button in the corner). */
+  healthChat?: boolean;
   /** og:type, e.g. "article" for blog posts. */
   ogType?: string;
 }
 
-const { lang, title, description, altHref, ogImage, quoteHref, noindex = false, hreflang = true, ogType = 'website', gtm = !noindex } = Astro.props;
+const { lang, title, description, altHref, ogImage, quoteHref, noindex = false, hreflang = true, ogType = 'website', gtm = !noindex, healthChat = false } = Astro.props;
 
 // Safety net: a build whose `site` is a workers.dev address is never
 // indexed. Live builds use the real domain, and public/_headers keeps
@@ -195,6 +198,7 @@ const gtmId = 'GTM-PZZB3KX';
       <slot />
     </main>
     <Footer lang={lang} />
+    {healthChat && <HealthChat lang={lang} />}
     <script src="/js/thank-you.js" is:inline></script>
     <script src="/js/main.js" is:inline></script>
   </body>
