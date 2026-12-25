@@ -1,0 +1,96 @@
+---
+// Insurers' 24/7 emergency contacts on the claims page, copied from the
+// members' cards. One list for both languages, so a number changes in one place.
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+
+const t = lang === 'fr'
+  ? {
+      title: 'Lignes d’urgence 24/7 des assureurs',
+      lead: 'Vous pouvez aussi joindre directement votre assureur. En cas d’urgence, appelez plutôt que d’écrire.',
+      asia: 'Depuis l’Asie-Pacifique, dont le Cambodge',
+      center: 'Centre d’appels Euro-Center',
+      medical: 'Urgence et assistance médicale',
+      inpatient: 'En cas d’hospitalisation',
+      email: 'E-mail', info: 'E-mail (informations)', claims: 'E-mail (sinistres)',
+      other: 'Depuis une autre région',
+      us: 'États-Unis et Canada (gratuit)',
+      americas: 'Autres pays d’Amérique (PCV accepté)',
+      emea: 'Moyen-Orient, Afrique et Europe',
+    }
+  : {
+      title: 'Insurers’ 24/7 emergency lines',
+      lead: 'You can also contact your insurer directly. In an emergency, call rather than write.',
+      asia: 'From Asia-Pacific, including Cambodia',
+      center: 'Euro-Center call centre',
+      medical: 'Emergency and medical assistance',
+      inpatient: 'For inpatient hospitalization',
+      email: 'Email', info: 'Email (information)', claims: 'Email (claims)',
+      other: 'From another region',
+      us: 'USA and Canada (toll free)',
+      americas: 'Other American countries (collect calls accepted)',
+      emea: 'Middle East, Africa and Europe',
+    };
+
+const insurers = [
+  { name: 'ACS', note: t.center, phone: '+66 2569 0225', emailLabel: t.email, email: 'acs@euro-center.com' },
+  {
+    name: 'APRIL International', note: t.inpatient, phoneLabel: t.asia, phone: '+66 2022 9180',
+    emailLabel: t.info, email: 'info.expat@april-international.com',
+    regions: [
+      [t.us, '+1 866 299 2900'],
+      [t.americas, '+1 305 381 6977'],
+      [t.emea, '+33 1 73 02 93 99'],
+    ],
+  },
+  { name: 'GlobalHealth', note: t.medical, phone: '+65 3125 1913', emailLabel: t.claims, email: 'asia-pacific@globalhealth.insurance' },
+];
+const tel = (n: string) => 'tel:' + n.replace(/ /g, '');
+---
+
+<div class="insurer-lines">
+  <h3 class="insurer-lines-title">{t.title}</h3>
+  <p class="insurer-lines-lead">{t.lead}</p>
+  <div class="cov-grid">
+    {insurers.map((i) => (
+      <article class="cov-card">
+        <h4>{i.name}</h4>
+        <p class="note">{i.note}</p>
+        <a class="phone" href={tel(i.phone)}>{i.phone}</a>
+        {i.phoneLabel && <span class="label">{i.phoneLabel}</span>}
+        <span class="label email-label">{i.emailLabel}</span>
+        <a class="email" href={`mailto:${i.email}`}>{i.email}</a>
+        {i.regions && (
+          <div class="regions">
+            <strong>{t.other}</strong>
+            <ul>
+              {i.regions.map(([label, n]) => (
+                <li><span class="label">{label}</span><a href={tel(n)}>{n}</a></li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </article>
+    ))}
+  </div>
+</div>
+
+<style>
+  .insurer-lines { margin-top: 40px; }
+  .insurer-lines-title { font-size: 1.3rem; }
+  .insurer-lines-lead { color: var(--gray-600); margin-top: 8px; }
+  .insurer-lines .cov-grid { margin-top: 24px; }
+  h4 { font-size: 1.1rem; margin: 0 0 4px; }
+  .insurer-lines .note { margin: 0 0 12px; }
+  a { color: var(--blue-700); }
+  a:hover { text-decoration: underline; }
+  .phone { display: block; color: var(--ink-900); font-size: 1.35rem; font-weight: 700; white-space: nowrap; }
+  .label { display: block; color: var(--gray-600); font-size: 0.82rem; }
+  .email-label { margin-top: 14px; }
+  .email { font-size: 0.92rem; overflow-wrap: anywhere; }
+  .regions { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.88rem; }
+  .regions ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+  .regions a { font-weight: 600; }
+</style>
