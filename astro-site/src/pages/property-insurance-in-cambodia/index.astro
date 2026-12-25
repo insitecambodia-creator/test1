@@ -1,13 +1,121 @@
 ---
+/**
+ * Home & Private Property Insurance (EN). Residential page: commercial
+ * property lives at /general-insurance-in-cambodia/business-property-insurance-in-cambodia/.
+ * Copy follows the Dec 2026 brief and is proposed editorial copy: policy
+ * options, eligibility and wording still need management sign-off before
+ * launch. The FR route keeps its previous copy until a reviewed French
+ * translation exists.
+ */
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const siteRoot = new URL('/', Astro.site).toString();
+const ogImage = new URL('/assets/og/home-property-insurance.jpg', Astro.site).toString();
+const businessPropertyHref = '/general-insurance-in-cambodia/business-property-insurance-in-cambodia/';
+const claimsHref = '/how-to-fill-an-insurance-claim-in-cambodia/';
+
+const title = 'Home & Private Property Insurance in Cambodia | AG Cambodia';
+const description = 'Compare home insurance in Cambodia for houses, apartments and rental homes. Protect your building, contents and personal liability with advice from AG Cambodia.';
+
+const icons = {
+  home: '<path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>',
+  sofa: '<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3v-5ZM6 18v2M18 18v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>',
+  shield: '<path d="M12 3 5 6v5c0 4.4 3 8.3 7 10 4-1.7 7-5.6 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>',
+  villa: '<path d="M3 21h18M5 21V11l7-6 7 6v10M10 21v-5h4v5M8 13h2M14 13h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>',
+  condo: '<path d="M5 21V4h10v17M15 9h4v12M3 21h18M8 7h1M11 7h1M8 11h1M11 11h1M8 15h1M11 15h1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>',
+  key: '<path d="M14 10a4 4 0 1 0-3.5 3.97L10 14v3H8v2H5v-3l5.03-5.03A4 4 0 0 0 14 10ZM15 8.5v.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>',
+  rent: '<path d="M4 21V9l8-5 8 5v12H4ZM9 13h6M9 17h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>',
+};
+
+const coverages = [
+  { icon: 'home', tag: 'Structure', h: 'Building insurance', t: 'Protect the insured structure of your house or apartment and eligible permanent fixtures against insured physical damage. The appropriate insured value depends on the policy\'s valuation basis; it is not necessarily the property\'s sale price or land value.' },
+  { icon: 'sofa', tag: 'Belongings', h: 'Contents insurance', t: 'Protect furniture, household appliances, household equipment and personal belongings against insured loss or damage. Declare higher-value items and ask whether special limits or conditions apply.' },
+  { icon: 'shield', tag: 'Third parties', h: 'Private and public liability', t: 'Cover may protect you against legal liability for accidental injury or damage to someone else\'s property in connection with your home. For example, a fire originating in your home may damage a neighbouring property, or a visitor may be injured. Cover depends on the liability section, exclusions and applicable limits.' },
+];
+
+const perils = [
+  'Fire and explosion',
+  'Accidental water damage (for example a burst pipe or leaking tank)',
+  'Theft or burglary',
+  'Storms and other natural events',
+  'Flooding, where insured',
+  'Other accidental physical loss or damage, where insured',
+];
+
+const audiences = [
+  { icon: 'villa', tag: 'Owner-occupied', h: 'Homeowners', t: 'If you own and occupy a house or villa, consider protection for the building, household belongings and liability. Choose insured values appropriate to the home and its contents.' },
+  { icon: 'condo', tag: 'Condo & apartment', h: 'Condominium and apartment owners', t: 'Review what the building\'s management or common-property policy actually covers, then identify any gaps affecting your private unit, improvements, possessions and liability. Do not assume the management policy includes these.' },
+  { icon: 'key', tag: 'Renting', h: 'Tenants and expatriates', t: 'Your landlord\'s insurance may not protect your personal belongings or your own legal liability. Ask about contents cover and any liability you have under your lease. Availability is subject to the insurer\'s eligibility and conditions.' },
+  { icon: 'rent', tag: 'Renting out', h: 'Residential landlords', t: 'If you rent out your property, disclose that occupancy to your insurer. Ask about building cover, landlord-owned contents and liability appropriate to rental use. Loss of rent is not automatically included; discuss availability separately.' },
+];
+
+const exclusions = [
+  'Gradual deterioration or wear and tear',
+  'Damage linked to a lack of maintenance',
+  'Damage that existed before the policy started',
+  'Natural hazards excluded by the policy',
+  'Theft that does not meet the policy\'s conditions',
+  'Properties left unoccupied beyond the permitted period',
+  'Limits on jewellery, art and other valuables',
+];
+
+const faq = [
+  ['Can I insure my belongings if I rent my home in Cambodia?', 'You can ask about contents insurance and personal or tenant liability. The options depend on the insurer and your circumstances; the landlord\'s building insurance should not be assumed to protect your belongings.'],
+  ['Does my condominium\'s insurance cover my apartment?', 'Not necessarily. Review the building management\'s policy to see what is insured and what you must arrange separately, including private improvements, contents and liability.'],
+  ['Is flooding automatically covered?', 'No assumption should be made. Check whether flood is included, excluded or available under additional terms, and distinguish it from other types of water damage.'],
+  ['Does All Risks mean everything is covered?', 'No. All Risks policies still have exclusions, limits, deductibles and conditions. Ask your broker to explain the proposed wording.'],
+  ['How much does home insurance cost?', 'Premiums depend on the property, its location, use, insured values, coverage and the insurer\'s terms. Request an individual quote rather than relying on an unverified advertised rate.'],
+  ['Can I insure a house or apartment that I rent out?', 'Ask for terms suitable for residential rental occupancy. Disclose whether it is long-term or short-term letting and which belongings are yours. Availability depends on the insurer.'],
+  ['Does home insurance include liability towards neighbours?', 'A liability section may cover legal liability for insured accidental injury or damage, including damage from a fire spreading to a neighbouring property. Confirm the scope, limits and exclusions.'],
+  ['What should I do if my home is damaged?', 'Make sure people are safe, take reasonable measures to prevent further damage if it is safe to do so, document the damage and contact your broker or insurer promptly. Follow the insurer\'s instructions and keep relevant records.'],
+];
+
+// Option values are the payload values sent to n8n (English on every page).
+const propertyTypes = ['House / villa', 'Apartment / condominium', 'Other'];
+const occupancies = ['Owner-occupied', 'Tenant', 'Residential landlord', 'Other'];
+const covers = ['Building', 'Contents', 'Liability', 'Not sure'];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': pageUrl + '#service',
+      name: 'Home & Private Property Insurance in Cambodia',
+      serviceType: 'Home and private property insurance brokerage',
+      description,
+      url: pageUrl,
+      provider: { '@id': 'https://www.agcambodia.com/#organization' },
+      areaServed: { '@type': 'Country', name: 'Cambodia' },
+      audience: { '@type': 'Audience', audienceType: 'Homeowners, condominium owners, tenants and residential landlords' },
+      mainEntityOfPage: { '@id': pageUrl + '#webpage' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': pageUrl + '#breadcrumb',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: siteRoot },
+        { '@type': 'ListItem', position: 2, name: 'General Insurance', item: new URL('/general-insurance-in-cambodia/', Astro.site).toString() },
+        { '@type': 'ListItem', position: 3, name: 'Home & Property Insurance', item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': pageUrl + '#faq',
+      mainEntity: faq.map(([q, a]) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    },
+  ],
+};
 ---
 
-<BaseLayout
-  lang="en"
-  title="Property & Home Insurance in Cambodia | AG Cambodia"
-  description="Protect the value of your real estate against fire, water damage, floods, explosions, windstorms, landslides and vehicle impact."
-  quoteHref="#form"
->
+<BaseLayout lang="en" title={title} description={description} quoteHref="#form" ogImage={ogImage}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+
   <!-- Page hero -->
   <section class="page-hero">
     <div class="container">
@@ -18,80 +126,153 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <span aria-hidden="true">/</span>
             <a href="/general-insurance-in-cambodia/">General Insurance</a>
             <span aria-hidden="true">/</span>
-            <span>Property Insurance</span>
+            <span aria-current="page">Home &amp; Property Insurance</span>
           </nav>
-          <p class="eyebrow eyebrow-light">General Insurance</p>
-          <h1>Property Insurance in Cambodia</h1>
-          <p class="hero-lead">Protect the value of your real estate against fire, water damage, floods, explosions, windstorms, landslides and vehicle impact, with tariff-rate Fire Insurance and local claims support.</p>
+          <p class="eyebrow eyebrow-light">Individual Insurance &middot; Home &amp; Property</p>
+          <h1>Home &amp; Private Property Insurance in Cambodia</h1>
+          <p class="hero-lead">Whether you own a villa, live in a condominium or rent an apartment in Cambodia, your home and belongings deserve protection. AG Cambodia helps you arrange insurance for your building, household contents and liability towards others, according to your property and the way you live.</p>
           <div class="hero-ctas">
-            <a href="#form" class="btn btn-gold">Get a Quote</a>
-            <a href="tel:+85523998018" class="btn btn-outline-light">Call us</a>
+            <a href="#form" class="btn btn-gold">Get a Free Quote</a>
+            <a href="tel:+85523998018" class="btn btn-outline-light">Speak to an Advisor</a>
           </div>
         </div>
         <div class="page-hero-visual">
-          <img src="/assets/property-insurance.webp" alt="Business owner reviewing a warehouse property" width="600" height="400" />
+          <img src="/assets/homeinsurance.webp" alt="Couple relaxing on the sofa in the living room of their home" width="600" height="400" />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Article -->
+  <!-- What it covers -->
   <section class="section">
+    <div class="container">
+      <div class="hp-narrow">
+        <p class="eyebrow">Home Insurance</p>
+        <h2>What does home insurance cover?</h2>
+        <p class="section-lead">Home insurance can be arranged to protect the building, the belongings inside it and your legal liability towards third parties. Depending on the insurer and your requirements, cover may be arranged on an All Risks basis or for specifically listed risks.</p>
+      </div>
+
+      <div class="cov-grid">
+        {coverages.map((item) => (
+          <article class="cov-card">
+            <span class="cov-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" set:html={icons[item.icon as keyof typeof icons]}></svg></span>
+            <span class="cov-tag">{item.tag}</span>
+            <h3>{item.h}</h3>
+            <p>{item.t}</p>
+            <a href="#form" class="link-arrow">Get a Quote <span aria-hidden="true">→</span></a>
+          </article>
+        ))}
+      </div>
+
+      <div class="notice-box hp-notice">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 8v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><circle cx="12" cy="16" r="0.9" fill="currentColor"></circle></svg>
+        <p><strong>All Risks does not mean every possible loss is covered.</strong> The terms, limits, deductibles and exclusions of the policy still apply.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Insurable risks -->
+  <section class="section section-cream">
     <div class="container article-grid">
       <div class="article-copy">
-        <p class="eyebrow">Property Insurance</p>
-        <h2>Comprehensive protection for your property</h2>
-        <p>In the Kingdom of Cambodia, the fast-growing real estate sector has significantly enhanced the value of assets, underscoring the necessity for comprehensive protection against unforeseen incidents. Property insurance offers a safeguard for your buildings, covering a wide array of accidental damages including those caused by fire, water damage, floods, explosions, windstorms, landslides, and vehicle impacts among others.</p>
-        <p>With a <strong>Property (All) Risks</strong> policy, also called a &ldquo;Fire Insurance&rdquo;, you can cover any kind of property. It could be for residential or professional use: from house, condos or apartments to factories, high rise buildings, hospitals and clinics, schools, hotels or restaurants.</p>
-        <p>The insurer will pay the repair or reinstatement of your loss property after a survey to assess the damage. With property insurance you guarantee the integrity of your real estate investment and ensure you are still in business in case of loss. Fire Insurance is under Tariffs rule for risks below 50 Million Dollars in value, therefore all insurers apply the same rates according to the category of property. With our advice you can cover only the risks you need and receive counselling and management to ensure your policy really protects your property.</p>
-        <p>We assess the specific characteristics of your property, its surroundings, occupancy and operational environment to identify potential risk exposures and their financial consequences. Our expertise enables us to recommend insurance solutions tailored to the nature and extent of your risks.</p>
-        <a href="#form" class="btn btn-gold">Get a Quote</a>
+        <p class="eyebrow">Insurable risks</p>
+        <h2>Which risks can be insured?</h2>
+        <p>The list opposite shows examples of risks to discuss with an advisor. Not every policy includes all of them: flood, storm, theft and accidental damage can come with special conditions or exclusions.</p>
+        <p>Flooding (rising water from outside, such as an overflowing river or heavy monsoon rain) is treated differently from accidental water damage escaping from pipes, tanks or appliances inside your home. Check both separately in the proposed wording.</p>
+        <a href="#form" class="btn btn-gold">Get a Free Quote</a>
       </div>
 
       <aside class="peril-card">
-        <h3>What's covered</h3>
+        <h3>Risks to discuss</h3>
         <ul class="peril-list">
-          <li>Fire</li>
-          <li>Water Damage</li>
-          <li>Floods</li>
-          <li>Explosions</li>
-          <li>Windstorms</li>
-          <li>Landslides</li>
-          <li>Vehicle Impact</li>
+          {perils.map((li) => <li>{li}</li>)}
+        </ul>
+        <p class="hp-card-note">Cover for each risk depends on the policy you choose and the insurer's wording.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Who it's for -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Who it's for</p>
+      <h2>Insurance for the way you live in Cambodia</h2>
+
+      <div class="cov-grid cov-grid-4">
+        {audiences.map((item) => (
+          <article class="cov-card">
+            <span class="cov-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" set:html={icons[item.icon as keyof typeof icons]}></svg></span>
+            <span class="cov-tag">{item.tag}</span>
+            <h3>{item.h}</h3>
+            <p>{item.t}</p>
+            <a href="#form" class="link-arrow">Get a Quote <span aria-hidden="true">→</span></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Insured value -->
+  <section class="section section-cream">
+    <div class="container hp-narrow article-copy">
+      <p class="eyebrow">Insured value</p>
+      <h2>Choosing the right insured value</h2>
+      <p>The value of a home for insurance purposes can differ from its market price. Your insurer may use a reinstatement or another valuation basis for buildings and a separate basis for household contents. Include eligible fixtures and improvements where appropriate, and make an inventory of your possessions.</p>
+      <p>Underinsurance can affect a claim, depending on the policy terms. AG Cambodia can help you understand what information an insurer needs to assess the property.</p>
+    </div>
+  </section>
+
+  <!-- Exclusions -->
+  <section class="section">
+    <div class="container article-grid">
+      <div class="article-copy">
+        <p class="eyebrow">Know the limits</p>
+        <h2>What may not be covered?</h2>
+        <p>Policies differ, and the list opposite shows common issues to discuss with your advisor.</p>
+        <p>Business use, short-term letting and renovation work may require different terms or separate insurance. Check the policy wording before relying on any particular protection.</p>
+        <a href="#form" class="btn btn-gold">Talk to an advisor</a>
+      </div>
+
+      <aside class="peril-card is-muted">
+        <h3>Common issues to check</h3>
+        <ul class="peril-list is-muted">
+          {exclusions.map((li) => <li>{li}</li>)}
         </ul>
       </aside>
     </div>
   </section>
 
-  <!-- Related coverages -->
+  <!-- Why AG Cambodia -->
   <section class="section section-cream">
-    <div class="container">
-      <p class="eyebrow">Extend your cover</p>
-      <h2>Related property coverages</h2>
-      <p class="section-lead">Pair your Property All Risks policy with these complementary covers for complete protection.</p>
+    <div class="container hp-narrow article-copy">
+      <p class="eyebrow">Why choose AG Cambodia</p>
+      <h2>Why work with AG Cambodia?</h2>
+      <p>AG Cambodia is an insurance broker operating in Cambodia since 2006. We help you identify the protection appropriate to your home, occupancy, location and the value of your belongings. Rather than focusing only on premium, we help compare the scope of cover, limits, deductibles and exclusions, so you understand what you are buying.</p>
+      <p>If damage occurs, contact your broker for guidance on the insurer's claims process and the documents required.</p>
+      <a href={claimsHref} class="link-arrow">How to make an insurance claim <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
 
-      <div class="cov-grid">
-        <article class="cov-card">
-          <span class="cov-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.6"></circle></svg></span>
-          <span class="cov-tag">Third-Party Cover</span>
-          <h3>Public Liability</h3>
-          <p>Public Liability protects against any damage to third parties in and around your property. This policy covers you against bodily or material damage to your guests, your neighbors or any third party for which you are liable. It gives you peace of mind against lawsuits when you're responsible for a loss.</p>
-          <a href="/public-liability-in-cambodia/" class="link-arrow">Get a Quote <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="cov-card">
-          <span class="cov-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-          <span class="cov-tag">Condo &bull; House</span>
-          <h3>Home Insurance</h3>
-          <p>AG Insurance Broker provides exclusive package solutions to cover your condo or your house, including Public Liability, Multi Risks contents protection (including theft), and Home Helper accident cover.</p>
-          <a href="#form" class="link-arrow">Get a Quote <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="cov-card">
-          <span class="cov-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 17c2 1.4 4.2 1.4 6 0 1.8 1.4 4.2 1.4 6 0 1.8 1.4 4.2 1.4 6 0M5 17V9l4-3h4l4 3v2M9 6v3M15 6v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-          <span class="cov-tag">Loss of Income</span>
-          <h3>Business Interruption</h3>
-          <p>Linked to the Property All Risks policy, Business Interruption Insurance ensures you get compensation when accidental damage to your property puts you at a business loss. If your premises can't operate as usual, the insurer pays compensation for your daily income, or you may choose to limit cover to your daily expenses.</p>
-          <a href="#form" class="link-arrow">Get a Quote <span aria-hidden="true">→</span></a>
-        </article>
+  <!-- Commercial property callout -->
+  <section class="section hp-compact">
+    <div class="container hp-narrow">
+      <h2>Looking for commercial property insurance?</h2>
+      <p class="section-lead">If you need to insure a shop, office, hotel, restaurant, factory or warehouse, visit our <a href={businessPropertyHref}>Business Property Insurance</a> page for insurance appropriate to commercial premises.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-cream">
+    <div class="container car-faq-wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2>Frequently asked questions</h2>
+      <div class="car-faq">
+        {faq.map(([q, a]) => (
+          <details class="car-faq-item">
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
       </div>
     </div>
   </section>
@@ -101,38 +282,34 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <div class="container quote-grid">
       <div class="quote-copy">
         <p class="eyebrow eyebrow-light">Get a quote</p>
-        <h2>Your free property insurance quote within 24 hours</h2>
-        <p class="section-lead section-lead-light">Tell us about your property. Compare offers from multiple insurers with clear, professional advice.</p>
+        <h2>Request your free home insurance quote</h2>
+        <p class="section-lead section-lead-light">Tell us about your home, its location and what you would like to protect. Our team will help you compare suitable options and explain the terms before you make a decision.</p>
         <ul class="check-list check-list-light">
-          <li>We compare 15+ insurers to get you the best rate</li>
+          <li>We compare 15+ insurers for you</li>
           <li>Available in French and English</li>
-          <li>Officially licensed and registered in Cambodia</li>
-          <li>Fully confidential: your request is never spammed</li>
+          <li>For homeowners, tenants and residential landlords</li>
         </ul>
         <div class="quote-cta-row">
           <a href="https://t.me/AGCambodia" class="btn btn-outline-light" target="_blank" rel="noopener">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 4 3 11l6 2m12-9-4 16-8-6m0 0 3-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 4 3 11l6 2m12-9-4 16-8-6m0 0 3-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             Telegram
           </a>
           <a href="tel:+85523998018" class="btn btn-outline-light">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1H7.7c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg>
-            Call us
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1H7.7c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+            Speak to an Advisor
           </a>
         </div>
       </div>
 
       <div class="quote-form-card">
-        <p class="quote-form-title">Get covered today</p>
-        <p class="quote-form-sub">Tell us a bit about your property and a broker will call you back within 24 hours.</p>
+        <p class="quote-form-title">Your home details</p>
+        <p class="quote-form-sub">A broker will contact you within 24 hours. Fields marked * are required.</p>
 
-        <div class="quote-tabs" role="tablist" aria-label="Insurance type">
-          <button type="button" class="quote-tab" role="tab" aria-selected="false">Health Insurance</button>
-          <button type="button" class="quote-tab" role="tab" aria-selected="false">Vehicle</button>
-          <button type="button" class="quote-tab is-active" role="tab" aria-selected="true">Property</button>
-          <button type="button" class="quote-tab" role="tab" aria-selected="false">Other</button>
-        </div>
-
-        <form id="quote-form" novalidate>
+        <!-- Dedicated residential form: no type tabs. main.js sends data-insurance-type
+             as insuranceType and every enabled [data-payload] field under its key;
+             [data-payload-multi] checkboxes are joined into one comma-separated value. -->
+        <form id="quote-form" novalidate data-insurance-type="Home & Private Property" data-success-message="Thank you. Your home insurance enquiry has been received. Our team will contact you to discuss your property.">
+          <input type="hidden" value="home_property" data-payload="product" />
           <div class="form-row">
             <div class="form-field">
               <label for="firstName">First name *</label>
@@ -149,18 +326,62 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               <input id="email" name="email" type="email" required autocomplete="email" />
             </div>
             <div class="form-field">
-              <label for="phone">Phone / WhatsApp *</label>
-              <input id="phone" name="phone" type="tel" required autocomplete="tel" />
+              <label for="phone">Phone / Telegram / WhatsApp</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" />
             </div>
           </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="hpPropertyType">Property type *</label>
+              <select id="hpPropertyType" name="propertyType" required data-payload="propertyType">
+                <option value="">Select…</option>
+                {propertyTypes.map((v) => <option value={v}>{v}</option>)}
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="hpOccupancy">Occupancy *</label>
+              <select id="hpOccupancy" name="occupancy" required data-payload="occupancy">
+                <option value="">Select…</option>
+                {occupancies.map((v) => <option value={v}>{v}</option>)}
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="hpLocation">Property location</label>
+              <input id="hpLocation" name="propertyLocation" type="text" placeholder="City / province or address" autocomplete="street-address" data-payload="propertyLocation" />
+            </div>
+            <div class="form-field">
+              <label for="hpSize">Property size (m²)</label>
+              <input id="hpSize" name="propertySizeSqm" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 120" data-payload="propertySizeSqm" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="hpBuildingValue">Estimated building value (USD)</label>
+              <input id="hpBuildingValue" name="buildingValueUsd" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 150000" data-payload="buildingValueUsd" />
+            </div>
+            <div class="form-field">
+              <label for="hpContentsValue">Estimated contents value (USD)</label>
+              <input id="hpContentsValue" name="contentsValueUsd" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 20000" data-payload="contentsValueUsd" />
+            </div>
+          </div>
+          <fieldset class="form-field form-choice">
+            <legend>Cover you are interested in</legend>
+            <div class="choice-row">
+              {covers.map((v) => (
+                <label class="choice"><input type="checkbox" name="desiredCover" value={v} data-payload="desiredCover" data-payload-multi /><span>{v}</span></label>
+              ))}
+            </div>
+          </fieldset>
           <div class="form-field">
             <label for="message">Message</label>
-            <textarea id="message" name="message" rows="4"></textarea>
+            <textarea id="message" name="message" rows="4" placeholder="Anything else we should know, such as high-value items or a current policy renewal date"></textarea>
           </div>
           <button type="submit" class="btn btn-gold btn-block">Request my free quote <span aria-hidden="true">→</span></button>
           <p class="form-note">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="1.5"></path></svg>
-            Your information is 100% confidential
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="1.5"></path></svg>
+            We use your details only to respond to your enquiry. Sending this form does not put insurance in place.
           </p>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
@@ -168,3 +389,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  /* Home & property page only (scoped, so it does not touch global.css). */
+  .hp-narrow { max-width: 900px; }
+  .hp-narrow + .cov-grid { margin-top: 32px; }
+  .hp-notice { margin-top: 32px; }
+  .hp-card-note { margin: 18px 0 0; font-size: 0.85rem; color: var(--gray-600); font-style: italic; line-height: 1.55; }
+  .hp-compact { padding: 56px 0; }
+  .hp-compact .section-lead a { color: var(--blue-600); text-decoration: underline; }
+</style>

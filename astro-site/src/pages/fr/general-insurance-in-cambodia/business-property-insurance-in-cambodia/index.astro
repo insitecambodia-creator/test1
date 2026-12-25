@@ -89,6 +89,14 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
     </div>
   </section>
 
+  <!-- Home insurance callout -->
+  <section class="section bp-compact">
+    <div class="container bp-narrow">
+      <h2>Vous cherchez une assurance habitation ?</h2>
+      <p class="section-lead">Pour assurer une maison, une villa, un condominium ou un appartement que vous habitez ou que vous louez, consultez notre page <a href="/fr/property-insurance-in-cambodia/">Assurance Habitation</a>.</p>
+    </div>
+  </section>
+
   <!-- Contact / Quote -->
   <section class="section quote-section" id="form">
     <div class="container quote-grid">
@@ -161,3 +169,9 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .bp-narrow { max-width: 900px; }
+  .bp-compact { padding: 56px 0; }
+  .bp-compact .section-lead a { color: var(--blue-600); text-decoration: underline; }
+</style>
