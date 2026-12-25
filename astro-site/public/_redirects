@@ -6,8 +6,46 @@
 /fr/blog/ /fr/blogs/ 301
 # Old slugs WordPress still redirected
 /doctor_sebban/ /doctor_sebban_cabinet-medical/ 301
+/doctor_sebban /doctor_sebban_cabinet-medical/ 301
 /cambodia-visa-guide-2026-tourist-business-retirement-and-long-stay-visas-explained/ /cambodia-visa-guide-2026/ 301
+/cambodia-visa-guide-2026-tourist-business-retirement-and-long-stay-visas-explained /cambodia-visa-guide-2026/ 301
 # French posts, in case they were reachable without the /fr/ prefix
 /exigences-en-matiere-dassurance-sante-pour-voyager-au-cambodge/ /fr/exigences-en-matiere-dassurance-sante-pour-voyager-au-cambodge/ 301
+/exigences-en-matiere-dassurance-sante-pour-voyager-au-cambodge /fr/exigences-en-matiere-dassurance-sante-pour-voyager-au-cambodge/ 301
 /lassurance-pour-les-vehicules-sera-bientot-obligatoire/ /fr/lassurance-pour-les-vehicules-sera-bientot-obligatoire/ 301
+/lassurance-pour-les-vehicules-sera-bientot-obligatoire /fr/lassurance-pour-les-vehicules-sera-bientot-obligatoire/ 301
 /prendre-sa-retraite-au-cambodge-un-guide-pour-les-expatries/ /fr/prendre-sa-retraite-au-cambodge-un-guide-pour-les-expatries/ 301
+/prendre-sa-retraite-au-cambodge-un-guide-pour-les-expatries /fr/prendre-sa-retraite-au-cambodge-un-guide-pour-les-expatries/ 301
+# Old French pages, now under /fr/
+/a-propos-de-ag-cambodia/ /fr/about-us-ag-cambodia-since-2006/ 301
+/a-propos-de-ag-cambodia /fr/about-us-ag-cambodia-since-2006/ 301
+/risques-des-chantiers/ /fr/construction-all-risks/ 301
+/risques-des-chantiers /fr/construction-all-risks/ 301
+# WordPress pages without a direct copy on this site, sent to the closest one.
+# 302 so they can be rebuilt later at their original URLs.
+/our-insurance-partners/ /about-us-ag-cambodia-since-2006/ 302
+/our-insurance-partners /about-us-ag-cambodia-since-2006/ 302
+/marc-delvallee-ag-insurance/ /where-is-ag-cambodia-in-phnom-penh/ 302
+/marc-delvallee-ag-insurance /where-is-ag-cambodia-in-phnom-penh/ 302
+/medevac-medical-evacuation-from-cambodia/ /health-insurance-cambodia/long-term-insurance-cambodia-for-expats/ 302
+/medevac-medical-evacuation-from-cambodia /health-insurance-cambodia/long-term-insurance-cambodia-for-expats/ 302
+/glossary-terms-explained/ /blogs/ 302
+/glossary-terms-explained /blogs/ 302
+/insurance-companies-in-cambodia-in-2026/ /about-us-ag-cambodia-since-2006/ 302
+/insurance-companies-in-cambodia-in-2026 /about-us-ag-cambodia-since-2006/ 302
+/the-4-types-of-insurance-in-cambodia/ /introduction-to-insurance-needs-in-cambodia-a-must-have-for-peace-of-mind/ 302
+/the-4-types-of-insurance-in-cambodia /introduction-to-insurance-needs-in-cambodia-a-must-have-for-peace-of-mind/ 302
+/move-to-cambodia-welcome/ /health-insurance-cambodia/ 302
+/move-to-cambodia-welcome /health-insurance-cambodia/ 302
+/ag-is-turning-20/* /about-us-ag-cambodia-since-2006/ 302
+/privileges/* / 302
+/merci/ /fr/ 302
+/merci /fr/ 302
+/health-insurance-cambodia/thank-you/ /health-insurance-cambodia/ 302
+/health-insurance-cambodia/thank-you /health-insurance-cambodia/ 302
+/health-insurance-cambodia/thank-you-home-insurance/ /property-insurance-in-cambodia/ 302
+/health-insurance-cambodia/thank-you-home-insurance /property-insurance-in-cambodia/ 302
+/general-insurance-in-cambodia/business-property-insurance-in-cambodia/thank-you/ /general-insurance-in-cambodia/business-property-insurance-in-cambodia/ 302
+/general-insurance-in-cambodia/business-property-insurance-in-cambodia/thank-you /general-insurance-in-cambodia/business-property-insurance-in-cambodia/ 302
+# Old WordPress image addresses (emails, shared links)
+/wp-content/uploads/* /blog-images/:splat 301

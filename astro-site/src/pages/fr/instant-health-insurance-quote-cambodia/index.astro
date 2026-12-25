@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import InstantQuoteForm from '../../../components/InstantQuoteForm.astro';
+---
+
+<BaseLayout
+  lang="fr"
+  title="Devis Assurance Santé Instantané au Cambodge | AG Cambodia"
+  description="Comparez les formules d'assurance santé internationale APRIL, ACS et LUMA et recevez votre devis pour le Cambodge en quelques minutes. Gratuit et sans engagement."
+  quoteHref="#instant-quote"
+>
+  <section class="page-hero instant-hero" id="instant-quote">
+    <div class="container quote-grid">
+      <div class="quote-copy">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <a href="/fr/">Accueil</a>
+          <span aria-hidden="true">/</span>
+          <a href="/fr/health-insurance-cambodia/">Assurance santé</a>
+          <span aria-hidden="true">/</span>
+          <span>Devis instantané</span>
+        </nav>
+        <p class="eyebrow eyebrow-light">Devis instantané</p>
+        <h1>Devis d'assurance santé instantané au Cambodge</h1>
+        <p class="hero-lead">Comparez des formules d'assurance santé internationale et recevez votre devis en quelques minutes. Remplissez ce court formulaire, puis consultez vos e-mails.</p>
+        <ul class="check-list check-list-light">
+          <li>Une estimation rapide basée sur trois de nos meilleures formules : APRIL, ACS et LUMA</li>
+          <li>Gratuit et sans engagement</li>
+          <li>Les conseils d'un courtier agréé, en français ou en anglais, quand vous en avez besoin</li>
+          <li>Vos coordonnées servent uniquement à préparer votre devis</li>
+        </ul>
+        <p class="instant-family-note">Ce devis instantané concerne une seule personne. Vous souhaitez couvrir votre conjoint ou vos enfants ? <a href="/fr/health-insurance-cambodia/long-term-insurance-cambodia-for-expats/form/">Demandez un devis famille sur mesure</a>.</p>
+      </div>
+
+      <InstantQuoteForm lang="fr" />
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container">
+      <p class="eyebrow">Les formules comparées</p>
+      <h2>Trois assureurs internationaux, une estimation rapide</h2>
+      <p class="section-lead">Votre devis instantané compare les formules de trois assureurs santé internationaux avec lesquels nous travaillons chaque jour au Cambodge. Découvrez chacun d'eux, ou parlez à un courtier pour un devis adapté à vos besoins.</p>
+      <div class="instant-plan-links">
+        <a href="/fr/health-insurance-cambodia/long-term-insurance-cambodia-for-expats/april-health-insurance/" class="link-arrow">Assurance santé APRIL <span aria-hidden="true">→</span></a>
+        <a href="/fr/health-insurance-cambodia/long-term-insurance-cambodia-for-expats/acs-health-insurance/" class="link-arrow">Assurance santé ACS <span aria-hidden="true">→</span></a>
+        <a href="/fr/health-insurance-cambodia/long-term-insurance-cambodia-for-expats/luma-health-insurance/" class="link-arrow">Assurance santé LUMA <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

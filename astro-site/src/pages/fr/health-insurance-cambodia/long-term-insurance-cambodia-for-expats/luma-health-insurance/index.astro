@@ -4,6 +4,7 @@ import BaseLayout from '../../../../../layouts/BaseLayout.astro';
 
 <BaseLayout
   lang="fr"
+  healthChat
   title="Assurance Santé Expatriés LUMA | AG Cambodia"
   description="Une assurance santé complète et personnalisable, conçue pour les expatriés et les familles au Cambodge et à travers l'Asie."
   quoteHref="#form"
@@ -55,31 +56,57 @@ import BaseLayout from '../../../../../layouts/BaseLayout.astro';
   <!-- Optional modules -->
   <section class="section section-cream">
     <div class="container">
-      <p class="eyebrow">Modules optionnels supplémentaires</p>
+      <p class="eyebrow">Options de la formule</p>
       <h2>Construisez la formule qui vous ressemble</h2>
-      <ul class="check-list">
-        <li>Ambulatoire et bilans de santé courants (consultations généraliste, examens diagnostiques)</li>
-        <li>Dentaire &amp; Vision (contrôles, soins dentaires importants, lunettes)</li>
-        <li>Maternité (accouchement normal et complications, avec délai de carence)</li>
-      </ul>
 
-      <h3>Zones de couverture &amp; voyages</h3>
-      <ul class="check-list">
-        <li><strong>Condition de résidence :</strong> 185 jours ou plus par an au Cambodge</li>
-        <li><strong>Zone de couverture :</strong> choisissez la Zone A/B/C (la Zone C couvre le monde entier hors grands pays)</li>
-        <li><strong>Couverture d'urgence mondiale :</strong> jusqu'à 60 jours de voyage hors zone, plafonnée à 250 000 USD/an</li>
-      </ul>
+      <div class="plan-group">
+        <h3>Modules supplémentaires</h3>
+        <div class="plan-modules">
+          <article class="plan-module">
+            <h4>Ambulatoire et bilans de santé courants</h4>
+            <p>Consultations généraliste, examens diagnostiques.</p>
+          </article>
+          <article class="plan-module">
+            <h4>Dentaire &amp; Vision</h4>
+            <p>Contrôles, soins dentaires importants, lunettes.</p>
+          </article>
+          <article class="plan-module">
+            <h4>Maternité</h4>
+            <p>Accouchement normal et complications, avec délai de carence.</p>
+          </article>
+        </div>
+      </div>
 
-      <h3>Franchises &amp; ajustements de prime</h3>
-      <p>Franchises optionnelles disponibles : 0 USD, 500 USD, 1 000 USD, 6 000 USD.</p>
+      <div class="plan-choices">
+        <div class="plan-group">
+          <h3>Zones de couverture &amp; voyages</h3>
+          <dl class="plan-rows plan-rows-wide">
+            <div><dt>Condition de résidence</dt><dd>185 jours ou plus par an au Cambodge</dd></div>
+            <div><dt>Zone de couverture</dt><dd>Choisissez la Zone A/B/C (la Zone C couvre le monde entier hors grands pays)</dd></div>
+            <div><dt>Couverture d'urgence mondiale</dt><dd>Jusqu'à 60 jours de voyage hors zone, plafonnée à 250 000 USD/an</dd></div>
+          </dl>
+        </div>
+        <div class="plan-group">
+          <h3>Franchises &amp; ajustements de prime</h3>
+          <p>Franchises optionnelles disponibles&nbsp;:</p>
+          <ul class="plan-amounts">
+            <li>0 USD</li>
+            <li>500 USD</li>
+            <li>1 000 USD</li>
+            <li>6 000 USD</li>
+          </ul>
+        </div>
+      </div>
 
-      <h3>Avantage digital &amp; service</h3>
-      <ul class="check-list">
-        <li><strong>Âge d'admissibilité :</strong> 0 à 70 ans (souscription avec un parent si moins de 18 ans)</li>
-        <li><strong>Renouvelable à vie</strong>, quel que soit l'âge ou l'état de santé</li>
-        <li><strong>Libre choix de l'hôpital</strong>, vaste réseau de tiers payant</li>
-        <li><strong>Support digital :</strong> application mobile, assistance 24/7, suivi des sinistres</li>
-      </ul>
+      <div class="plan-group">
+        <h3>Avantage digital &amp; service</h3>
+        <ul class="check-list plan-service plan-service-2">
+          <li><strong>Âge d'admissibilité :</strong> 0 à 70 ans (souscription avec un parent si moins de 18 ans)</li>
+          <li><strong>Renouvelable à vie</strong>, quel que soit l'âge ou l'état de santé</li>
+          <li><strong>Libre choix de l'hôpital</strong>, vaste réseau de tiers payant</li>
+          <li><strong>Support digital :</strong> application mobile, assistance 24/7, suivi des sinistres</li>
+        </ul>
+      </div>
     </div>
   </section>
 

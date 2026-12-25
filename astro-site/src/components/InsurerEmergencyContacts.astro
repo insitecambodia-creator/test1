@@ -1,0 +1,128 @@
+---
+// Insurers' emergency contacts on the claims page, copied from the
+// members' cards. One list for both languages, so a number changes in one place.
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+
+const t = lang === 'fr'
+  ? {
+      title: 'Lignes d’urgence des assureurs',
+      lead: 'Vous pouvez aussi joindre directement votre assureur. En cas d’urgence, appelez plutôt que d’écrire.',
+      asia: 'Depuis l’Asie-Pacifique, dont le Cambodge',
+      center: 'Centre d’appels Euro-Center, 24/7',
+      medical: 'Urgence et assistance médicale, 24/7',
+      inpatient: 'En cas d’hospitalisation, 24/7',
+      withAcs: 'Avec ACS',
+      repatriation: 'Assistance ou rapatriement',
+      hospital: 'Prise en charge hospitalière',
+      email: 'E-mail', info: 'E-mail (informations)', claims: 'E-mail (sinistres)',
+      other: 'Depuis une autre région',
+      us: 'États-Unis et Canada (gratuit)',
+      americas: 'Autres pays d’Amérique (PCV accepté)',
+      emea: 'Moyen-Orient, Afrique et Europe',
+    }
+  : {
+      title: 'Insurers’ emergency lines',
+      lead: 'You can also contact your insurer directly. In an emergency, call rather than write.',
+      asia: 'From Asia-Pacific, including Cambodia',
+      center: 'Euro-Center call centre, 24/7',
+      medical: 'Emergency and medical assistance, 24/7',
+      inpatient: 'For inpatient hospitalization, 24/7',
+      withAcs: 'With ACS',
+      repatriation: 'Assistance or repatriation',
+      hospital: 'Emergency inpatient care',
+      email: 'Email', info: 'Email (information)', claims: 'Email (claims)',
+      other: 'From another region',
+      us: 'USA and Canada (toll free)',
+      americas: 'Other American countries (collect calls accepted)',
+      emea: 'Middle East, Africa and Europe',
+    };
+
+const insurers = [
+  {
+    name: 'APRIL International', logo: { file: 'april-international', width: 157, height: 54 },
+    note: t.inpatient, phones: [{ label: t.asia, number: '+66 2022 9180' }],
+    emailLabel: t.info, email: 'info.expat@april-international.com',
+    regions: [
+      [t.us, '+1 866 299 2900'],
+      [t.americas, '+1 305 381 6977'],
+      [t.emea, '+33 1 73 02 93 99'],
+    ],
+  },
+  {
+    // The card gives no opening hours and no email.
+    name: 'Protegat Cover', logo: { file: 'protegat-cover', width: 180, height: 40 },
+    note: t.withAcs, phones: [
+      { label: t.hospital, number: '+34 936 28 29 37' },
+      { label: t.repatriation, number: '+33 5 86 85 01 12' },
+    ],
+  },
+  {
+    name: 'ACS', logo: { file: 'acs', width: 135, height: 46 },
+    note: t.center, phones: [{ number: '+66 2569 0225' }],
+    emailLabel: t.email, email: 'acs@euro-center.com',
+  },
+  {
+    name: 'GlobalHealth', logo: { file: 'globalhealth', width: 194, height: 26 },
+    note: t.medical, phones: [{ number: '+65 3125 1913' }],
+    emailLabel: t.claims, email: 'asia-pacific@globalhealth.insurance',
+  },
+];
+const tel = (n: string) => 'tel:' + n.replace(/ /g, '');
+---
+
+<div class="insurer-lines">
+  <h3 class="insurer-lines-title">{t.title}</h3>
+  <p class="insurer-lines-lead">{t.lead}</p>
+  <div class="cov-grid cov-grid-2">
+    {insurers.map((i) => (
+      <article class="cov-card">
+        <h4><img src={`/assets/insurers/${i.logo.file}.webp`} alt={i.name} width={i.logo.width} height={i.logo.height} /></h4>
+        <p class="note">{i.note}</p>
+        {i.phones.map((p) => (
+          <div class="line">
+            {p.label && <span class="label">{p.label}</span>}
+            <a class="phone" href={tel(p.number)}>{p.number}</a>
+          </div>
+        ))}
+        {i.email && (
+          <div class="line">
+            <span class="label">{i.emailLabel}</span>
+            <a class="email" href={`mailto:${i.email}`}>{i.email}</a>
+          </div>
+        )}
+        {i.regions && (
+          <div class="regions">
+            <strong>{t.other}</strong>
+            <ul>
+              {i.regions.map(([label, n]) => (
+                <li><span class="label">{label}</span><a href={tel(n)}>{n}</a></li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </article>
+    ))}
+  </div>
+</div>
+
+<style>
+  .insurer-lines { margin-top: 40px; }
+  .insurer-lines-title { font-size: 1.3rem; }
+  .insurer-lines-lead { color: var(--gray-600); margin-top: 8px; }
+  .insurer-lines .cov-grid { margin-top: 24px; }
+  h4 { display: flex; align-items: center; height: 54px; margin: 0 0 14px; }
+  h4 img { display: block; }
+  .insurer-lines .note { margin: 0 0 12px; }
+  a { color: var(--blue-700); }
+  a:hover { text-decoration: underline; }
+  .phone { display: block; color: var(--ink-900); font-size: 1.35rem; font-weight: 700; white-space: nowrap; }
+  .label { display: block; color: var(--gray-600); font-size: 0.82rem; }
+  .line + .line { margin-top: 14px; }
+  .email { font-size: 0.92rem; overflow-wrap: anywhere; }
+  .regions { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.88rem; }
+  .regions ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+  .regions a { font-weight: 600; }
+</style>

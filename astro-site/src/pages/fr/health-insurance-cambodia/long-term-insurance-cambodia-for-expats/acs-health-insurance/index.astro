@@ -4,6 +4,7 @@ import BaseLayout from '../../../../../layouts/BaseLayout.astro';
 
 <BaseLayout
   lang="fr"
+  healthChat
   title="Assurance Santé Expatriés ACS | AG Cambodia"
   description="Assurance santé internationale ACS pour expatriés et voyageurs long séjour au Cambodge : couverture mondiale complète, avec l'accompagnement d'AG Cambodia."
   quoteHref="#form"
@@ -64,52 +65,78 @@ import BaseLayout from '../../../../../layouts/BaseLayout.astro';
       <p class="eyebrow">Modules optionnels</p>
       <h2>Construisez la formule qui vous ressemble</h2>
 
-      <h3>Soins Médicaux Courants (Ambulatoire)</h3>
-      <p>Couvre les besoins de santé du quotidien :</p>
-      <ul class="check-list">
-        <li>Consultations généraliste et spécialistes</li>
-        <li>Analyses de laboratoire, scanners et IRM</li>
-        <li>Médicaments sur ordonnance et vaccins</li>
-        <li>Physiothérapie et médecines alternatives (ex. acupuncture)</li>
-        <li>Dépistage du cancer et bilans de santé généraux</li>
-        <li>Automédication et sevrage tabagique (Niveau 2+)</li>
-      </ul>
-      <p>Niveaux disponibles : Niveau 1 (soins ambulatoires de base), Niveau 2 (couverture étendue), Niveau 3 (complète, Platinum uniquement).</p>
-
-      <h3>Dentaire &amp; Optique</h3>
-      <p>Disponible uniquement avec la souscription aux soins ambulatoires.</p>
-      <ul class="check-list">
-        <li>Détartrages, plombages, extractions, traitements de canal</li>
-        <li>Prothèses dentaires (inlays, couronnes, implants)</li>
-        <li>Orthodontie (enfants de moins de 16 ans)</li>
-        <li>Lunettes de vue et lentilles de contact</li>
-        <li>Chirurgie oculaire au laser</li>
-      </ul>
-      <p>Deux niveaux : Niveau 1 jusqu'à 2 000 $/an, Niveau 2 jusqu'à 4 000 $/an.</p>
-
-      <h3>Maternité</h3>
-      <p>Nécessite le module ambulatoire. Délai de carence de 12 mois.</p>
-      <ul class="check-list">
-        <li>Consultations pré- et postnatales</li>
-        <li>Accouchement à l'hôpital et chambre privée</li>
-        <li>Césarienne (si médicalement nécessaire)</li>
-        <li>Préparation à l'accouchement</li>
-        <li>Dépistage et soins du nouveau-né</li>
-        <li>Procréation médicalement assistée (Niveau 2 uniquement, carence de 18 mois)</li>
-      </ul>
-      <p>Deux niveaux : Niveau 1 jusqu'à 6 000 $/grossesse, Niveau 2 jusqu'à 12 000 $/grossesse.</p>
-
-      <h3>Assistance Plus</h3>
-      <p>Des garanties d'assistance supplémentaires pour les situations d'urgence réelles :</p>
-      <ul class="check-list">
-        <li>Frais d'hôtel après évacuation médicale (80 $/nuit, jusqu'à 10 nuits)</li>
-        <li>Garde d'enfants pendant l'hospitalisation</li>
-        <li>Billets de retour anticipé en cas d'urgence familiale</li>
-        <li>Rapatriement des membres de la famille</li>
-        <li>Assistance juridique et psychologique</li>
-        <li>Frais funéraires et transport du corps</li>
-        <li>Frais de recherche et de secours</li>
-      </ul>
+      <div class="plan-modules plan-modules-detailed">
+        <article class="plan-module">
+          <h3>Soins Médicaux Courants (Ambulatoire)</h3>
+          <div>
+            <p>Couvre les besoins de santé du quotidien :</p>
+            <ul class="check-list">
+              <li>Consultations généraliste et spécialistes</li>
+              <li>Analyses de laboratoire, scanners et IRM</li>
+              <li>Médicaments sur ordonnance et vaccins</li>
+              <li>Physiothérapie et médecines alternatives (ex. acupuncture)</li>
+              <li>Dépistage du cancer et bilans de santé généraux</li>
+              <li>Automédication et sevrage tabagique (Niveau 2+)</li>
+            </ul>
+            <dl class="plan-tiers plan-tiers-text">
+              <div><dt>Niveau 1</dt><dd>Soins ambulatoires de base</dd></div>
+              <div><dt>Niveau 2</dt><dd>Couverture étendue</dd></div>
+              <div><dt>Niveau 3</dt><dd>Complète, Platinum uniquement</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="plan-module">
+          <h3>Dentaire &amp; Optique</h3>
+          <div>
+            <ul class="check-list">
+              <li>Détartrages, plombages, extractions, traitements de canal</li>
+              <li>Prothèses dentaires (inlays, couronnes, implants)</li>
+              <li>Orthodontie (enfants de moins de 16 ans)</li>
+              <li>Lunettes de vue et lentilles de contact</li>
+              <li>Chirurgie oculaire au laser</li>
+            </ul>
+            <dl class="plan-tiers plan-tiers-text">
+              <div><dt>Niveau 1</dt><dd>Jusqu'à 2 000 $/an</dd></div>
+              <div><dt>Niveau 2</dt><dd>Jusqu'à 4 000 $/an</dd></div>
+            </dl>
+          </div>
+          <p class="plan-condition">Uniquement avec l'ambulatoire</p>
+        </article>
+        <article class="plan-module">
+          <h3>Maternité</h3>
+          <div>
+            <p>Délai de carence de 12 mois.</p>
+            <ul class="check-list">
+              <li>Consultations pré- et postnatales</li>
+              <li>Accouchement à l'hôpital et chambre privée</li>
+              <li>Césarienne (si médicalement nécessaire)</li>
+              <li>Préparation à l'accouchement</li>
+              <li>Dépistage et soins du nouveau-né</li>
+              <li>Procréation médicalement assistée (Niveau 2 uniquement, carence de 18 mois)</li>
+            </ul>
+            <dl class="plan-tiers plan-tiers-text">
+              <div><dt>Niveau 1</dt><dd>Jusqu'à 6 000 $/grossesse</dd></div>
+              <div><dt>Niveau 2</dt><dd>Jusqu'à 12 000 $/grossesse</dd></div>
+            </dl>
+          </div>
+          <p class="plan-condition">Uniquement avec l'ambulatoire</p>
+        </article>
+        <article class="plan-module">
+          <h3>Assistance Plus</h3>
+          <div>
+            <p>Des garanties d'assistance supplémentaires pour les situations d'urgence réelles :</p>
+            <ul class="check-list">
+              <li>Frais d'hôtel après évacuation médicale (80 $/nuit, jusqu'à 10 nuits)</li>
+              <li>Garde d'enfants pendant l'hospitalisation</li>
+              <li>Billets de retour anticipé en cas d'urgence familiale</li>
+              <li>Rapatriement des membres de la famille</li>
+              <li>Assistance juridique et psychologique</li>
+              <li>Frais funéraires et transport du corps</li>
+              <li>Frais de recherche et de secours</li>
+            </ul>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 

@@ -22,6 +22,9 @@ const { lang, title, description, backHref, skipToContent, closeLabel } = Astro.
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
+    {/* This page's address can carry contact details: don't pass it on to the
+        next page, where analytics would read it as the referrer. */}
+    <meta name="referrer" content="origin" />
     <link rel="icon" type="image/svg+xml" href="/assets/logo-mark.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,6 +47,7 @@ const { lang, title, description, backHref, skipToContent, closeLabel } = Astro.
     <main id="main">
       <slot />
     </main>
+    <script src="/js/thank-you.js" is:inline></script>
   </body>
 </html>
 

@@ -1,0 +1,168 @@
+---
+// Instant health quote chat: a button in the corner that opens a short
+// guided conversation over the page (date of birth, contact details, then
+// the three prices). Logic: src/scripts/health-chat.js. Prices come from n8n
+// through /api/health-chat in worker/index.js, never from this file.
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const formHref = (fr ? '/fr' : '') + '/health-insurance-cambodia/long-term-insurance-cambodia-for-expats/form/';
+
+const t = fr
+  ? {
+      teaser: 'Votre devis santé en 2 minutes\u00a0?',
+      open: 'Ouvrir le chat de devis santé',
+      close: 'Fermer le chat',
+      title: 'AG Cambodia',
+      sub: 'Estimation santé immédiate',
+      restart: 'Recommencer',
+      hello: 'Bonjour\u00a0! Je peux vous donner une estimation annuelle pour une assurance santé internationale au Cambodge. C’est gratuit et sans engagement.',
+      askDob: 'Quelle est votre date de naissance\u00a0?',
+      day: 'Jour', month: 'Mois', year: 'Année',
+      months: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+      next: 'Continuer',
+      badDob: 'Merci d’indiquer une date de naissance valide.',
+      askContact: 'C’est presque fini. Où devons-nous envoyer votre estimation\u00a0? Vos prix s’affichent ici juste après.',
+      firstName: 'Prénom', lastName: 'Nom (facultatif)', email: 'E-mail', phone: 'Téléphone / WhatsApp',
+      show: 'Voir mes prix',
+      privacy: 'Vos coordonnées servent uniquement à préparer votre devis.',
+      badContact: 'Merci de vérifier les champs signalés.',
+      change: 'Modifier',
+      waiting: 'Préparation de votre estimation…',
+      failed: 'L’envoi a échoué. Réessayez, ou appelez-nous au +855 23 998 018.',
+      result: 'Merci {name}. Voici vos estimations annuelles pour l’hospitalisation et le rapatriement\u00a0:',
+      perYear: 'par an',
+      indicative: 'Prix indicatifs, sous réserve d’acceptation médicale et d’éligibilité. Vous les recevrez aussi par e-mail.',
+      byEmail: 'Merci {name}. Votre demande est bien reçue. Votre estimation arrive par e-mail dans quelques minutes.',
+      review: 'Merci {name}. À votre âge, un conseiller doit préparer votre devis. Nous vous contacterons avec les options adaptées.',
+      what: 'Que souhaitez-vous faire ensuite\u00a0?',
+      full: 'Obtenir un devis complet',
+      advisor: 'Parler à un conseiller',
+      family: 'Assurer aussi ma famille',
+      advisorText: 'Notre équipe a vos coordonnées et vous contactera. Vous pouvez aussi nous appeler au +855 23 998 018, du lundi au vendredi, de 9\u00a0h à 17\u00a0h, ou nous écrire sur Telegram.',
+      telegram: 'Ouvrir Telegram',
+    }
+  : {
+      teaser: 'Your health quote in 2 minutes?',
+      open: 'Open the health quote chat',
+      close: 'Close the chat',
+      title: 'AG Cambodia',
+      sub: 'Instant health estimate',
+      restart: 'Start again',
+      hello: 'Hello! I can give you a yearly price estimate for international health insurance in Cambodia. It is free, with no commitment.',
+      askDob: 'What is your date of birth?',
+      day: 'Day', month: 'Month', year: 'Year',
+      months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+      next: 'Continue',
+      badDob: 'Please enter a valid date of birth.',
+      askContact: 'Almost there. Where should we send your estimate? Your prices appear here right after.',
+      firstName: 'First name', lastName: 'Last name (optional)', email: 'Email', phone: 'Phone / WhatsApp',
+      show: 'Show my prices',
+      privacy: 'Your details are used only to prepare your quote.',
+      badContact: 'Please check the highlighted fields.',
+      change: 'Change',
+      waiting: 'Preparing your estimate…',
+      failed: 'Something went wrong. Please try again, or call us on +855 23 998 018.',
+      result: 'Thank you, {name}. Here are your yearly estimates for hospitalization and repatriation cover:',
+      perYear: 'per year',
+      indicative: 'Prices are indicative and subject to underwriting and eligibility. You will also receive them by email.',
+      byEmail: 'Thank you, {name}. We have your request. Your estimate will arrive by email within minutes.',
+      review: 'Thank you, {name}. At your age, an advisor needs to prepare your quote. We will contact you with the right options.',
+      what: 'What would you like to do next?',
+      full: 'Get a full quote',
+      advisor: 'Talk to an advisor',
+      family: 'Cover my family too',
+      advisorText: 'Our team has your details and will contact you. You can also call us on +855 23 998 018, Monday to Friday, 9 am to 5 pm, or write to us on Telegram.',
+      telegram: 'Open Telegram',
+    };
+---
+
+<div class="hc" id="health-chat" data-lang={lang} data-form-href={formHref} data-t={JSON.stringify(t)} hidden>
+  <div class="hc-panel" id="hc-panel" role="dialog" aria-labelledby="hc-title" hidden>
+    <div class="hc-top">
+      <div>
+        <p class="hc-title" id="hc-title">{t.title}</p>
+        <p class="hc-sub">{t.sub}</p>
+      </div>
+      <div class="hc-top-actions">
+        <button type="button" class="hc-restart">{t.restart}</button>
+        <button type="button" class="hc-close" aria-label={t.close}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+    </div>
+    <div class="hc-log" role="log" aria-live="polite" tabindex="0" aria-label={t.sub}></div>
+    <form class="hc-ask" novalidate></form>
+  </div>
+  <div class="hc-launch">
+    <button type="button" class="hc-teaser">{t.teaser}</button>
+    <button type="button" class="hc-bubble" aria-controls="hc-panel" aria-expanded="false" aria-label={t.open} data-open={t.open} data-close={t.close}>
+      <svg class="hc-icon-chat" width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4Z M8 9h8 M8 12h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <svg class="hc-icon-close" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  import { initHealthChat } from '../scripts/health-chat.js';
+  initHealthChat();
+</script>
+
+{/* Global because the script creates most of the elements. */}
+<style is:global>
+  .hc [hidden], .hc[hidden] { display: none !important; }
+  .hc { color: var(--ink-900); font-size: 1rem; }
+  .hc :focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
+  .hc-launch { position: fixed; z-index: 90; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 12px; }
+  .hc-teaser { background: var(--white); color: var(--ink-900); border: 0; border-radius: 14px 14px 4px 14px; padding: 10px 16px; min-height: 44px; font-weight: 600; text-align: left; box-shadow: var(--shadow-md); }
+  .hc-bubble { width: 62px; height: 62px; flex: none; border: 0; border-radius: 50%; background: var(--gold-500); color: var(--navy-900); display: grid; place-items: center; box-shadow: 0 8px 24px rgba(10, 31, 44, 0.35); }
+  .hc-bubble:hover { background: #e6b53a; }
+  .hc-icon-close, .hc.is-open .hc-icon-chat { display: none; }
+  .hc.is-open .hc-icon-close { display: block; }
+  .hc.is-open .hc-launch { z-index: 300; }
+  .hc-panel { position: fixed; z-index: 300; right: 24px; bottom: 100px; width: min(420px, calc(100vw - 48px)); height: min(680px, calc(100vh - 116px)); height: min(680px, calc(100dvh - 116px)); display: flex; flex-direction: column; overflow: hidden; background: var(--white); border-radius: var(--radius-lg); box-shadow: 0 24px 60px rgba(10, 31, 44, 0.45); }
+  .hc-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 20px; background: var(--teal-600); color: var(--white); }
+  .hc-title { font: 700 1.1rem/1.2 var(--font-display); }
+  .hc-sub { font-size: 0.875rem; color: #d5e5eb; }
+  .hc-top-actions { display: flex; align-items: center; flex: none; }
+  .hc-top-actions button { min-height: 44px; min-width: 44px; border: 0; background: none; color: var(--white); font-size: 0.875rem; }
+  .hc-restart { text-decoration: underline; text-underline-offset: 3px; }
+  .hc-close { display: grid; place-items: center; }
+  .hc-log { flex: 1; min-height: 90px; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 10px; padding: 20px; background: var(--cream-50); }
+  .hc-bot, .hc-user { max-width: 86%; padding: 10px 15px; border-radius: 16px; overflow-wrap: anywhere; }
+  .hc-bot { align-self: flex-start; background: var(--white); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+  .hc-user { background: var(--blue-700); color: var(--white); border-bottom-right-radius: 4px; }
+  .hc-me { align-self: flex-end; display: flex; align-items: center; justify-content: flex-end; gap: 4px; max-width: 94%; }
+  .hc-me button { flex: none; min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--gray-600); font-size: 0.875rem; text-decoration: underline; }
+  .hc-plan { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); }
+  .hc-plan-name { font: 700 1.05rem/1.25 var(--font-display); }
+  .hc-plan-price { text-align: right; white-space: nowrap; font: 700 1.5rem/1.1 var(--font-display); }
+  .hc-plan-price small { display: block; margin-top: 3px; font: 400 0.875rem/1.3 var(--font-body); color: var(--gray-600); }
+  .hc-ask { display: grid; gap: 12px; padding: 16px 20px; border-top: 1px solid var(--border); }
+  .hc-ask:empty { display: none; }
+  .hc-ask label { display: grid; gap: 5px; min-width: 0; font-size: 0.875rem; font-weight: 600; }
+  .hc-ask input, .hc-ask select { width: 100%; min-width: 0; min-height: 46px; padding: 0 10px; border: 1px solid #b9c0c3; border-radius: var(--radius-sm); background: var(--white); color: var(--ink-900); font-size: 16px; font-weight: 400; }
+  .hc-ask [aria-invalid="true"] { border-color: #b3261e; }
+  .hc-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .hc-row-dob { grid-template-columns: 0.8fr 1.3fr 1fr; gap: 8px; }
+  .hc-error { color: #b3261e; font-size: 0.875rem; font-weight: 600; }
+  .hc-error:empty { display: none; }
+  .hc-note { color: var(--gray-600); font-size: 0.875rem; }
+  .hc-btn { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 16px; border: 1.5px solid var(--blue-700); border-radius: 99px; background: var(--white); color: var(--blue-700); font-weight: 600; text-align: center; }
+  .hc-btn:hover { background: #e6f1f8; }
+  .hc-btn-main { border-color: var(--gold-500); background: var(--gold-500); color: var(--navy-900); }
+  .hc-btn-main:hover { background: #e6b53a; }
+  .hc-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hc-options > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* Phones, and windows too low for a floating box. */
+  @media (max-width: 560px), (max-height: 560px) {
+    .hc-panel { inset: 0 0 0 auto; width: min(560px, 100vw); height: auto; border-radius: 0; }
+    .hc.is-open .hc-launch { display: none; }
+    .hc-launch { right: 16px; bottom: 16px; }
+    .hc-log, .hc-ask { padding-inline: 14px; }
+  }
+  @media (max-width: 560px) { html.hc-lock { overflow: hidden; } }
+  @media print { .hc { display: none; } }
+</style>

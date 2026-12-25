@@ -1,6 +1,10 @@
 (function () {
-  // n8n Webhook URL for the quote form.
-  var QUOTE_FORM_WEBHOOK_URL = 'https://n8n.srv873866.hstgr.cloud/webhook/quote-request';
+  // Forms post to this site, and worker/index.js passes them on to n8n.
+  var QUOTE_FORM_WEBHOOK_URL = '/api/forms/quote';
+  // Vehicle-tab requests go to their own workflow, which adds a row to the
+  // "Auto insurance" tab of the "Health Insurance Web Requests" sheet and
+  // alerts the team.
+  var VEHICLE_QUOTE_WEBHOOK_URL = '/api/forms/vehicle';
 
   // Footer year
   var yearEl = document.getElementById('year');
@@ -68,14 +72,33 @@
   var vehicleBrands = ['Toyota', 'Lexus', 'Ford', 'Hyundai', 'Kia', 'Honda', 'Mazda', 'Mitsubishi',
     'Nissan', 'Isuzu', 'Suzuki', 'Mercedes-Benz', 'BMW', 'Audi', 'Volkswagen', 'Land Rover',
     'Porsche', 'Volvo', 'Chevrolet', 'BYD', 'Tesla'];
+  // Same list and order as the live site's vehicle form.
   var vehicleLocations = [
-    ['Phnom Penh', 'Phnom Penh'],
-    ['Siem Reap', 'Siem Reap'],
-    ['Sihanoukville', 'Sihanoukville'],
-    ['Battambang', 'Battambang'],
-    ['Kampot / Kep', 'Kampot / Kep'],
-    ['Other province', isFr ? 'Autre province' : 'Other province']
-  ];
+    'Banteay Meanchey',
+    'Battambang',
+    'Kampong Cham',
+    'Kampong Chhnang',
+    'Kampong Speu',
+    'Kampong Thom',
+    'Kampot',
+    'Kandal',
+    'Kep',
+    'Koh Kong',
+    'Kratie',
+    'Mondul Kiri',
+    'Otdar Meanchey',
+    'Pailin',
+    'Phnom Penh',
+    'Preah Sihanouk',
+    'Preah Vihear',
+    'Prey Veng',
+    'Pursat',
+    'Ratanak Kiri',
+    'Siem Reap',
+    'Stung Treng',
+    'Svay Rieng',
+    'Takeo'
+  ].map(function (p) { return [p, p]; });
   var coverageTypes = [
     ['All risks', isFr ? 'Tous risques' : 'All risks'],
     ['Third Party', isFr ? 'Responsabilité civile (tiers)' : 'Third Party'],
@@ -208,6 +231,25 @@
     return digits ? '+' + groups.join(' ') : '';
   }
 
+  // Which version of the thank-you page fits a request (see
+  // src/data/thank-you.ts): the chosen tab decides, and "Other" or a dedicated
+  // form without tabs goes by the page it was sent from.
+  var ORIGIN_BY_PAGE = [
+    ['/construction-all-risks', 'construction'],
+    ['/marine-and-cargo-insurance', 'marine'],
+    ['/public-liability', 'liability'],
+    ['/professional-indemnity', 'professional'],
+    ['/travel-insurance', 'travel']
+  ];
+  function requestOrigin(tabIndex) {
+    var path = window.location.pathname;
+    if (tabIndex === VEHICLE_TAB_INDEX) return path.indexOf('/corporate-fleet') > -1 ? 'fleet' : 'vehicle';
+    if (tabIndex === 2) return 'property';
+    if (tabIndex === -1 && path.indexOf('/property-insurance') > -1) return 'property';
+    var match = ORIGIN_BY_PAGE.filter(function (o) { return path.indexOf(o[0]) > -1; })[0];
+    return match ? match[1] : 'general';
+  }
+
   // Quote form submit — posts to an n8n Webhook
   var form = document.getElementById('quote-form');
   var status = document.getElementById('form-status');
@@ -290,40 +332,68 @@
       status.textContent = '';
       status.className = 'form-status';
 
-      fetch(QUOTE_FORM_WEBHOOK_URL, {
+      var isVehicleRequest = !!(vehicleFields && !vehicleFields.hidden);
+      var isHealthRequest = activeTab === tabs[0];
+      var settled = false;
+      var thanked = false;
+      // Read now: the form may be changed or reset before the answer is in.
+      var origin = requestOrigin(Array.prototype.indexOf.call(tabs, activeTab));
+      var details = { firstName: payload.firstName.trim() };
+
+      // Health Insurance is always the first tab (language-independent,
+      // labels differ between EN/FR, position doesn't). For that lead,
+      // forward straight into the detailed health questionnaire instead
+      // of showing the inline "thanks" message, carrying the contact
+      // details over via the URL so the person doesn't retype them.
+      function showThanks() {
+        if (thanked) return;
+        thanked = true;
+        if (isHealthRequest) {
+          var params = new URLSearchParams({
+            firstName: payload.firstName,
+            lastName: payload.lastName,
+            email: payload.email,
+            phone: payload.phone
+          });
+          var formPrefix = (document.documentElement.lang || 'en').toLowerCase() === 'fr' ? '/fr' : '';
+          window.location.href = formPrefix + '/health-insurance-cambodia/long-term-insurance-cambodia-for-expats/form/?' + params.toString();
+          return;
+        }
+        status.textContent = successMessage;
+        status.className = 'form-status success';
+        if (submitBtn) submitBtn.innerHTML = submitLabel;
+      }
+
+      // n8n can take a long time to answer, so the visitor waits 4 seconds at
+      // most. The button stays disabled until the answer is in, and a failure
+      // after that point still replaces the thanks with the error.
+      var timer = setTimeout(function () { if (!settled) showThanks(); }, 4000);
+
+      // keepalive lets the request finish when the health tab moves on to the
+      // questionnaire.
+      fetch(isVehicleRequest ? VEHICLE_QUOTE_WEBHOOK_URL : QUOTE_FORM_WEBHOOK_URL, {
         method: 'POST',
+        keepalive: true,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       })
         .then(function (res) {
           if (!res.ok) throw new Error('Request failed: ' + res.status);
-
-          // Health Insurance is always the first tab (language-independent —
-          // labels differ between EN/FR, position doesn't). For that lead,
-          // forward straight into the detailed health questionnaire instead
-          // of showing the inline "thanks" message, carrying the contact
-          // details over via the URL so the person doesn't retype them.
-          if (activeTab === tabs[0]) {
-            var params = new URLSearchParams({
-              firstName: payload.firstName,
-              lastName: payload.lastName,
-              email: payload.email,
-              phone: payload.phone
-            });
-            var formPrefix = (document.documentElement.lang || 'en').toLowerCase() === 'fr' ? '/fr' : '';
-            window.location.href = formPrefix + '/health-insurance-cambodia/long-term-insurance-cambodia-for-expats/form/?' + params.toString();
-            return;
-          }
-
-          status.textContent = successMessage;
-          status.className = 'form-status success';
+          settled = true;
+          showThanks();
+          if (isHealthRequest) return;
           form.reset();
+          // Only a delivered request reaches the thank-you page, so a visit
+          // there is a real lead. Until then the thanks shows in the card.
+          if (window.agcThankYou) window.agcThankYou(origin, details);
         })
         .catch(function () {
+          settled = true;
           status.textContent = 'Something went wrong. Please call us or message us on Telegram instead.';
           status.className = 'form-status error';
         })
         .finally(function () {
+          clearTimeout(timer);
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.innerHTML = submitLabel;

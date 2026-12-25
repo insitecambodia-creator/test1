@@ -4,6 +4,7 @@ import BaseLayout from '../../../../../layouts/BaseLayout.astro';
 
 <BaseLayout
   lang="fr"
+  healthChat
   title="Assurance Santé Expatriés APRIL | AG Cambodia"
   description="Assurance santé internationale APRIL, complète et flexible, conçue pour les expatriés et voyageurs long séjour au Cambodge. Devis gratuit avec AG Cambodia."
   quoteHref="#form"
@@ -52,38 +53,70 @@ import BaseLayout from '../../../../../layouts/BaseLayout.astro';
     </div>
   </section>
 
-  <!-- Optional modules -->
+  <!-- Plan options -->
   <section class="section section-cream">
     <div class="container">
-      <p class="eyebrow">Modules optionnels supplémentaires</p>
+      <p class="eyebrow">Options de la formule</p>
       <h2>Construisez la formule qui vous ressemble</h2>
-      <ul class="check-list">
-        <li><strong>Soins ambulatoires :</strong> consultations généraliste et spécialistes, examens et diagnostics</li>
-        <li><strong>Vision &amp; dentaire :</strong> inclus uniquement avec l'ambulatoire ; niveaux de couverture variables selon la formule</li>
-        <li><strong>Maternité :</strong> en option avec l'ambulatoire ; couverture jusqu'à 3 000 USD (Essential), 6 000 USD (Comfort), 12 000 USD (Premium)</li>
-      </ul>
 
-      <h3>Zones de couverture &amp; voyages</h3>
-      <p>Choisissez une zone de couverture selon votre pays de résidence principal :</p>
-      <ul class="check-list">
-        <li><strong>Zone 1 :</strong> Cambodge + la majeure partie du monde (hors États-Unis, Japon, etc.)</li>
-        <li><strong>Zones 2 et 3 :</strong> portée géographique plus large, voir la brochure</li>
-      </ul>
-      <p>Les déplacements temporaires (&lt;90 jours) hors de votre zone sont autorisés en cas d'accident ou d'urgence médicale.</p>
+      <div class="plan-group">
+        <h3>Modules supplémentaires</h3>
+        <div class="plan-modules">
+          <article class="plan-module">
+            <h4>Soins ambulatoires</h4>
+            <p>Consultations généraliste et spécialistes, examens et diagnostics.</p>
+          </article>
+          <article class="plan-module">
+            <h4>Vision &amp; dentaire</h4>
+            <p>Niveaux de couverture variables selon la formule.</p>
+            <p class="plan-condition">Uniquement avec l'ambulatoire</p>
+          </article>
+          <article class="plan-module">
+            <h4>Maternité</h4>
+            <div>
+              <p>En option, avec une couverture jusqu'à&nbsp;:</p>
+              <dl class="plan-tiers">
+                <div><dt>Essential</dt><dd>3 000 USD</dd></div>
+                <div><dt>Comfort</dt><dd>6 000 USD</dd></div>
+                <div><dt>Premium</dt><dd>12 000 USD</dd></div>
+              </dl>
+            </div>
+            <p class="plan-condition">Uniquement avec l'ambulatoire</p>
+          </article>
+        </div>
+      </div>
 
-      <h3>Franchises &amp; ajustements de prime</h3>
-      <p>Choisissez une franchise annuelle adaptée à vos besoins :</p>
-      <ul class="check-list">
-        <li>Options courantes : 500 USD, 1 000 USD, 2 500 USD, 5 000 USD</li>
-        <li>Une franchise plus élevée réduit la prime</li>
-      </ul>
+      <div class="plan-choices">
+        <div class="plan-group">
+          <h3>Zones de couverture &amp; voyages</h3>
+          <p>Choisissez une zone de couverture selon votre pays de résidence principal.</p>
+          <dl class="plan-rows">
+            <div><dt>Zone 1</dt><dd>Cambodge + la majeure partie du monde (hors États&#8209;Unis, Japon, etc.)</dd></div>
+            <div><dt>Zones 2 et 3</dt><dd>Portée géographique plus large, voir la brochure</dd></div>
+          </dl>
+          <p class="plan-note">Les déplacements temporaires (&lt;90 jours) hors de votre zone sont autorisés en cas d'accident ou d'urgence médicale.</p>
+        </div>
+        <div class="plan-group">
+          <h3>Franchises &amp; ajustements de prime</h3>
+          <p>Choisissez une franchise annuelle adaptée à vos besoins. Options courantes&nbsp;:</p>
+          <ul class="plan-amounts">
+            <li>500 USD</li>
+            <li>1 000 USD</li>
+            <li>2 500 USD</li>
+            <li>5 000 USD</li>
+          </ul>
+          <p class="plan-note">Une franchise plus élevée réduit la prime.</p>
+        </div>
+      </div>
 
-      <h3>Avantage digital &amp; service</h3>
-      <ul class="check-list">
-        <li>Souscription et remboursement 100 % dématérialisés via l'application EasyClaim</li>
-        <li>Téléconsultation 24/7 et support multilingue par chat ou application</li>
-        <li>Aucune avance de frais hospitaliers (avec accord préalable)</li>
-      </ul>
+      <div class="plan-group">
+        <h3>Avantage digital &amp; service</h3>
+        <ul class="check-list plan-service">
+          <li>Souscription et remboursement 100 % dématérialisés via l'application EasyClaim</li>
+          <li>Téléconsultation 24/7 et support multilingue par chat ou application</li>
+          <li>Aucune avance de frais hospitaliers (avec accord préalable)</li>
+        </ul>
+      </div>
     </div>
   </section>
 

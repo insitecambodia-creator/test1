@@ -31,7 +31,7 @@ const articleLd = {
   inLanguage: lang === 'en' ? 'en-US' : 'fr-FR',
   mainEntityOfPage: canonicalUrl,
   url: canonicalUrl,
-  ...(post.image ? { image: post.image } : {}),
+  ...(post.image ? { image: new URL(post.image, Astro.site).toString() } : {}),
   author: { '@id': 'https://www.agcambodia.com/#organization' },
   publisher: { '@id': 'https://www.agcambodia.com/#organization' },
 };

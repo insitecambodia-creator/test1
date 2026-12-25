@@ -1,0 +1,103 @@
+---
+// One thank-you page for every form. All versions are in the HTML and the
+// script below shows the one named by ?form= before the page is painted; an
+// unknown or missing value shows the general version. The visitor's name
+// comes from sessionStorage (see public/js/thank-you.js).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../i18n/ui';
+import { thankYouVariants } from '../data/thank-you';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const variants = Object.entries(thankYouVariants[lang]);
+
+const t = fr
+  ? {
+      title: 'Merci | AG Cambodia',
+      description: 'Votre demande est bien reçue. L’équipe d’AG Cambodia vous contactera.',
+      eyebrow: 'Demande envoyée',
+      thanks: 'Merci\u00a0!', thanksName: 'Merci, {name}\u00a0!',
+      next: 'Et maintenant ?',
+    }
+  : {
+      title: 'Thank you | AG Cambodia',
+      description: 'We have your request. The AG Cambodia team will contact you.',
+      eyebrow: 'Request sent',
+      thanks: 'Thank you!', thanksName: 'Thank you, {name}!',
+      next: 'What happens next',
+    };
+---
+
+<BaseLayout lang={lang} title={t.title} description={t.description} noindex gtm>
+  <div id="thank-you" data-thanks-name={t.thanksName}>
+    {variants.map(([origin, v]) => (
+      <div data-origin={origin} hidden={origin !== 'general'}>
+        <section class="page-hero ty-hero">
+          <div class="container ty-hero-row">
+            <div class="ty-hero-text">
+              <svg class="ty-check" width="56" height="56" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.4"></circle><path d="m7 12.5 3.2 3.2L17 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <p class="eyebrow eyebrow-light">{t.eyebrow}</p>
+              <h1 class="ty-title">{t.thanks}</h1>
+              <p class="hero-lead">{v.lead}</p>
+            </div>
+            <img class="ty-avatar" src="/assets/thank-you-avatar.webp" alt="" width="640" height="799" />
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <h2>{t.next}</h2>
+            <ol class="steps ty-steps">
+              {v.steps.map(([title, text], i) => (
+                <li class="step">
+                  <span class="step-num" aria-hidden="true">{i + 1}</span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      </div>
+    ))}
+  </div>
+
+  <script is:inline define:vars={{ lang }}>
+    (function () {
+      var root = document.getElementById('thank-you');
+      var requested = new URLSearchParams(location.search).get('form') || 'general';
+      var sent = null;
+      try { sent = JSON.parse(sessionStorage.getItem('agcThankYou')); } catch (e) { /* not available */ }
+      // Details of another form (or none, e.g. a bookmarked address) are not used.
+      if (!sent || sent.origin !== requested) sent = null;
+
+      var blocks = Array.prototype.slice.call(root.querySelectorAll('[data-origin]'));
+      function find(origin) {
+        return blocks.filter(function (b) { return b.dataset.origin === origin; })[0];
+      }
+      var block = (sent && sent.variant && find(sent.variant)) || find(requested) || find('general');
+      blocks.forEach(function (b) { b.hidden = b !== block; });
+
+      // Keep the same version when switching language.
+      document.querySelectorAll('a.lang-switch').forEach(function (a) { a.search = location.search; });
+
+      if (!sent) return;
+
+      if (sent.firstName) {
+        block.querySelector('.ty-title').textContent = root.dataset.thanksName.replace('{name}', function () { return sent.firstName; });
+      }
+
+      // One conversion per request sent: not on reload, nor on a direct visit.
+      if (!sent.counted) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'form_confirmed', form_origin: requested, language: lang });
+        if (requested === 'instant-health') {
+          window.dataLayer.push({ event: 'instant_health_quote_submit', language: lang });
+        }
+        sent.counted = true;
+        try { sessionStorage.setItem('agcThankYou', JSON.stringify(sent)); } catch (e) { /* not available */ }
+      }
+    })();
+  </script>
+</BaseLayout>
