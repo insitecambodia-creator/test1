@@ -27,7 +27,7 @@ function dateOfBirth(form) {
   return { d: d, m: m, y: y };
 }
 
-function ageOn(dob, today) {
+export function ageOn(dob, today) {
   let age = today.getFullYear() - dob.y;
   const beforeBirthday =
     today.getMonth() + 1 < dob.m ||
