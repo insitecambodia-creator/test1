@@ -81,6 +81,9 @@
   padding: 16px 22px;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
+/* Short dated updates inside an article */
+.post-body .update-note { background: var(--cream-50); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 22px; }
+.post-body .update-note > * + * { margin-top: .7em; }
 .post-body hr { border: 0; border-top: 1px solid var(--border); margin: 2em 0; }
 .post-body table { width: 100%; border-collapse: collapse; font-size: 0.94rem; display: block; overflow-x: auto; }
 .post-body th, .post-body td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
