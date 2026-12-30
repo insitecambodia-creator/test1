@@ -81,6 +81,14 @@
   padding: 16px 22px;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
+/* Short dated updates inside an article */
+.post-body .update-note { background: var(--cream-50); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 22px; }
+.post-body .update-note > * + * { margin-top: .7em; }
+/* Pros and cons side by side; the columns stack when there is no room */
+.post-body .pros-cons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+.post-body .pros-cons > div { background: var(--white); }
+.post-body .pros-cons p { background: var(--cream-50); border-bottom: 1px solid var(--border); padding: 10px 20px; color: var(--ink-900); }
+.post-body .pros-cons ul { padding: 14px 20px 16px 38px; }
 .post-body hr { border: 0; border-top: 1px solid var(--border); margin: 2em 0; }
 .post-body table { width: 100%; border-collapse: collapse; font-size: 0.94rem; display: block; overflow-x: auto; }
 .post-body th, .post-body td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
@@ -138,6 +146,6 @@
 }
 @media (max-width: 640px) {
   .post-grid, .footer-posts-list { grid-template-columns: 1fr; }
-  .post-body .alignleft, .post-body .alignright { float: none; margin: 0 auto 12px; max-width: 100%; }
+  .post-body .alignleft, .post-body .alignright { float: none; margin: 12px auto; max-width: 100%; }
   .post-cta { padding: 24px; }
 }
